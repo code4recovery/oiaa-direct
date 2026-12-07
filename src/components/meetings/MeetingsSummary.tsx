@@ -8,12 +8,10 @@ import {
 } from "@chakra-ui/react"
 
 export interface MeetingsSummaryProps {
-  shownCount: number
   totalMeetings: number
 }
 
 export function MeetingsSummary({
-  shownCount,
   totalMeetings,
 }: MeetingsSummaryProps) {
   const { t } = useTranslation()
@@ -37,7 +35,7 @@ export function MeetingsSummary({
           ml={2}
           fontWeight="normal"
         >
-          {getMeetingsSummary(t, totalMeetings, shownCount)}
+          {getMeetingsSummary(t, totalMeetings)}
         </Text>
       </Heading>
     </Box>

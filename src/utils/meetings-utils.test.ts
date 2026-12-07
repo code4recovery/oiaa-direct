@@ -9,6 +9,7 @@ import i18n from "@/i18n"
 import {
   buildMeetingsQueryString,
   getMeetingsSummary,
+  MEETINGS_LIMIT,
   shuffleWithinTimeSlots,
   toggleArrayElement,
 } from "./meetings-utils"
@@ -127,12 +128,29 @@ describe("getMeetingsSummary", () => {
   const t = i18n.getFixedT("en")
 
   test("shows the total below the limit", () => {
-    expect(getMeetingsSummary(t, 999, 25)).toBe("(999 total results; 25 loaded.)")
+    expect(getMeetingsSummary(t, 999)).toBe("(999 total results.)")
   })
 
   test("says it shows the first ones at the limit", () => {
-    expect(getMeetingsSummary(t, 1000, 25)).toBe(
-      "(Showing the first 1,000; 25 loaded. Narrow your filters to see more.)"
+    expect(getMeetingsSummary(t, 1000)).toBe(
+      "(Showing the first 1,000. Narrow your filters to see more.)"
     )
+  })
+
+  test("fills in the numbers in every language", () => {
+    const languages = ["en", "es", "fa", "fr", "it", "ja", "pt", "ru"]
+    for (const language of languages) {
+      for (const key of ["meetings_summary", "meetings_summary_at_limit"]) {
+        expect(i18n.exists(key, { lngs: [language] }), `${key} in ${language}`).toBe(true)
+      }
+      const tl = i18n.getFixedT(language)
+      const belowLimit = getMeetingsSummary(tl, 999)
+      const atLimit = getMeetingsSummary(tl, MEETINGS_LIMIT)
+      const limit = new Intl.NumberFormat(language).format(MEETINGS_LIMIT)
+      expect(belowLimit, `below the limit in ${language}`).toContain("999")
+      expect(atLimit, `at the limit in ${language}`).toContain(limit)
+      expect(belowLimit, `below the limit in ${language}`).not.toContain("{{")
+      expect(atLimit, `at the limit in ${language}`).not.toContain("{{")
+    }
   })
 })

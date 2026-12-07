@@ -160,7 +160,6 @@ export default function MeetingsFiltered({ loaderData }: Route.ComponentProps) {
         ) : meetings.length > 0 ? (
           <>
             <MeetingsSummary
-              shownCount={visibleMeetings.length}
               totalMeetings={totalMeetings}
             />
             <MeetingList meetings={visibleMeetings} />

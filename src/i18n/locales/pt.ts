@@ -45,9 +45,9 @@ const pt: TranslationStrings = {
 
   // Meeting list
   meetings: "Reuniões",
-  meetings_summary: "({{total}} resultados no total; {{shown}} carregados.)",
+  meetings_summary: "({{total}} resultados no total.)",
   meetings_summary_at_limit:
-    "(Mostrando os primeiros {{limit, number}} resultados; {{shown, number}} carregados. Refine os filtros para ver mais.)",
+    "(Mostrando os primeiros {{limit, number}} resultados. Refine os filtros para ver mais.)",
   no_results: "Nenhuma reunião encontrada com os critérios informados.",
   meetings_load_failed:
     "Não foi possível carregar as reuniões agora. Por favor, tente novamente em breve.",

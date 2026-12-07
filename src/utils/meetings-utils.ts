@@ -127,10 +127,10 @@ export const buildMeetingsQueryString = (searchParams: URLSearchParams): string 
   return `?${params.toString()}`
 }
 
-export const getMeetingsSummary = (t: TFunction, total: number, shown: number): string =>
+export const getMeetingsSummary = (t: TFunction, total: number): string =>
   total >= MEETINGS_LIMIT
-    ? t("meetings_summary_at_limit", { limit: MEETINGS_LIMIT, shown })
-    : t("meetings_summary", { total, shown })
+    ? t("meetings_summary_at_limit", { limit: MEETINGS_LIMIT })
+    : t("meetings_summary", { total })
 
 export const isScheduledMeeting = <T extends { timeUTC?: string; timezone?: string }>(
   meeting: T
