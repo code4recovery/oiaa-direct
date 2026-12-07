@@ -14,6 +14,8 @@ const en: TranslationResource = {
   filters_unavailable:
     "Filters are temporarily unavailable. Please try again in a moment.",
   retry: "Retry",
+  not_configured:
+    "The meeting list isn't set up yet: no API URL in the plugin settings.",
 
   // Filter section headings
   filter_day_time: "Day & Time",
@@ -47,6 +49,13 @@ const en: TranslationResource = {
   meetings_summary_at_limit:
     "(Showing the first {{limit, number}}; {{shown, number}} loaded. Narrow your filters to see more.)",
   no_results: "No meetings found matching your criteria.",
+  meetings_load_failed: "We couldn't load meetings right now. Please try again in a moment.",
+  meeting_not_found: "Meeting not found",
+  meeting_not_found_text: "This meeting may have been removed, or the link may be out of date.",
+  page_not_found: "Page not found",
+  page_not_found_text:
+    "There is no page at this address. You can look for the meeting in the list.",
+  page_load_failed: "Something went wrong loading this page. Please try again in a moment.",
 
   // Meeting time
   today: "Today",
@@ -112,6 +121,12 @@ const en: TranslationResource = {
   ics_website: "Website: {{url}}",
   ics_join_short: "Join: {{url}}",
 
+  // Join by phone
+  call: "Call",
+  join_by_phone: "Join by Phone",
+  call_phone: "Call {{phone}}",
+  phone_label: "Phone:",
+
   // Meeting types
   types: {
     O: "Open",
@@ -169,6 +184,7 @@ const en: TranslationResource = {
     G: "Gay",
     L: "Lesbian",
     T: "Transgender",
+    NB: "Non-Binary",
     SEN: "Seniors",
     Y: "Young People",
     POC: "People of Color",

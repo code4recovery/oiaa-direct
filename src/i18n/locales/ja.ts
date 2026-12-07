@@ -14,6 +14,8 @@ const ja: TranslationStrings = {
   filters_unavailable:
     "フィルターは一時的に利用できません。しばらくしてから再度お試しください。",
   retry: "再試行",
+  not_configured:
+    "ミーティング一覧はまだ設定されていません。プラグインの設定にAPI URLがありません。",
 
   // Filter section headings
   filter_day_time: "曜日・時間",
@@ -47,6 +49,12 @@ const ja: TranslationStrings = {
   meetings_summary_at_limit:
     "（最初の{{limit, number}}件のみ；{{shown, number}}件表示中。すべて見るには条件を絞り込んでください。）",
   no_results: "条件に一致するミーティングが見つかりませんでした。",
+  meetings_load_failed: "ミーティングを読み込めませんでした。しばらくしてから再度お試しください。",
+  meeting_not_found: "ミーティングが見つかりません",
+  meeting_not_found_text: "このミーティングは削除されたか、リンクが古くなっている可能性があります。",
+  page_not_found: "ページが見つかりません",
+  page_not_found_text: "このアドレスにはページがありません。一覧からミーティングを探してください。",
+  page_load_failed: "ページの読み込み中にエラーが発生しました。しばらくしてから再度お試しください。",
 
   // Meeting time
   today: "今日",
@@ -112,6 +120,12 @@ const ja: TranslationStrings = {
   ics_website: "ウェブサイト：{{url}}",
   ics_join_short: "参加：{{url}}",
 
+  // Join by phone
+  call: "電話する",
+  join_by_phone: "電話で参加",
+  call_phone: "{{phone}} に電話",
+  phone_label: "電話：",
+
   // Meeting types
   types: {
     O: "オープン",
@@ -169,6 +183,7 @@ const ja: TranslationStrings = {
     G: "ゲイ",
     L: "レズビアン",
     T: "トランスジェンダー",
+    NB: "ノンバイナリー",
     SEN: "シニア",
     Y: "若者",
     POC: "有色人種",

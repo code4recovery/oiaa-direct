@@ -14,6 +14,8 @@ const ru: TranslationStrings = {
   filters_unavailable:
     "Фильтры временно недоступны. Пожалуйста, повторите попытку через момент.",
   retry: "Повторить",
+  not_configured:
+    "Список встреч ещё не настроен: в настройках плагина не указан URL API.",
 
   // Filter section headings
   filter_day_time: "День и время",
@@ -47,6 +49,14 @@ const ru: TranslationStrings = {
   meetings_summary_at_limit:
     "(Показаны первые {{limit, number}}; загружено {{shown, number}}. Уточните фильтры, чтобы увидеть больше.)",
   no_results: "Встречи по вашим критериям не найдены.",
+  meetings_load_failed:
+    "Сейчас не удалось загрузить встречи. Пожалуйста, повторите попытку через момент.",
+  meeting_not_found: "Встреча не найдена",
+  meeting_not_found_text: "Возможно, эта встреча удалена или ссылка устарела.",
+  page_not_found: "Страница не найдена",
+  page_not_found_text: "По этому адресу нет страницы. Найдите встречу в списке.",
+  page_load_failed:
+    "При загрузке страницы произошла ошибка. Пожалуйста, повторите попытку через момент.",
 
   // Meeting time
   today: "Сегодня",
@@ -112,6 +122,12 @@ const ru: TranslationStrings = {
   ics_website: "Сайт: {{url}}",
   ics_join_short: "Войти: {{url}}",
 
+  // Join by phone
+  call: "Позвонить",
+  join_by_phone: "Подключиться по телефону",
+  call_phone: "Позвонить: {{phone}}",
+  phone_label: "Телефон:",
+
   // Meeting types
   types: {
     O: "Открытая",
@@ -169,6 +185,7 @@ const ru: TranslationStrings = {
     G: "Геи",
     L: "Лесбиянки",
     T: "Трансгендеры",
+    NB: "Небинарные люди",
     SEN: "Пожилые",
     Y: "Молодёжь",
     POC: "Люди небелой расы",

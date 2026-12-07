@@ -16,6 +16,8 @@ const fa: TranslationStrings = {
   filters_unavailable:
     "فیلترها موقتاً در دسترس نیستند. لطفاً لحظه‌ای دیگر دوباره امتحان کنید.",
   retry: "تلاش مجدد",
+  not_configured:
+    "فهرست جلسات هنوز راه‌اندازی نشده است: نشانی API در تنظیمات افزونه وارد نشده است.",
 
   // Filter section headings
   filter_day_time: "روز و زمان",
@@ -49,6 +51,13 @@ const fa: TranslationStrings = {
   meetings_summary_at_limit:
     "(نمایش {{limit, number}} نتیجه اول؛ {{shown, number}} بارگذاری شده. برای دیدن بیشتر، فیلترها را محدودتر کنید.)",
   no_results: "جلسه‌ای با معیارهای شما یافت نشد.",
+  meetings_load_failed:
+    "در حال حاضر بارگذاری جلسات ممکن نیست. لطفاً لحظه‌ای دیگر دوباره امتحان کنید.",
+  meeting_not_found: "جلسه یافت نشد",
+  meeting_not_found_text: "ممکن است این جلسه حذف شده باشد یا لینک آن قدیمی باشد.",
+  page_not_found: "صفحه یافت نشد",
+  page_not_found_text: "در این نشانی صفحه‌ای وجود ندارد. می‌توانید جلسه را در فهرست پیدا کنید.",
+  page_load_failed: "هنگام بارگذاری این صفحه خطایی رخ داد. لطفاً لحظه‌ای دیگر دوباره امتحان کنید.",
 
   // Meeting time
   today: "امروز",
@@ -114,6 +123,12 @@ const fa: TranslationStrings = {
   ics_website: "وب‌سایت: {{url}}",
   ics_join_short: "پیوستن: {{url}}",
 
+  // Join by phone
+  call: "تماس",
+  join_by_phone: "پیوستن با تلفن",
+  call_phone: "تماس با \u2066{{phone}}\u2069",
+  phone_label: "تلفن:",
+
   // Meeting types
   types: {
     O: "باز",
@@ -171,6 +186,7 @@ const fa: TranslationStrings = {
     G: "گی",
     L: "لزبین",
     T: "ترنسجندر",
+    NB: "نان‌باینری",
     SEN: "سالمندان",
     Y: "جوانان",
     POC: "افراد رنگین‌پوست",

@@ -14,6 +14,8 @@ const fr: TranslationStrings = {
   filters_unavailable:
     "Les filtres sont temporairement indisponibles. Veuillez réessayer dans un moment.",
   retry: "Réessayer",
+  not_configured:
+    "La liste des réunions n'est pas encore configurée : aucune URL d'API dans les réglages de l'extension.",
 
   // Filter section headings
   filter_day_time: "Jour et heure",
@@ -47,6 +49,15 @@ const fr: TranslationStrings = {
   meetings_summary_at_limit:
     "(Affichage des {{limit, number}} premiers résultats ; {{shown, number}} chargés. Affinez vos filtres pour en voir plus.)",
   no_results: "Aucune réunion ne correspond à vos critères.",
+  meetings_load_failed:
+    "Impossible de charger les réunions. Veuillez réessayer dans un moment.",
+  meeting_not_found: "Réunion introuvable",
+  meeting_not_found_text: "Cette réunion a peut-être été supprimée, ou le lien n'est plus à jour.",
+  page_not_found: "Page introuvable",
+  page_not_found_text:
+    "Il n'y a aucune page à cette adresse. Vous pouvez chercher la réunion dans la liste.",
+  page_load_failed:
+    "Une erreur s'est produite lors du chargement de cette page. Veuillez réessayer dans un moment.",
 
   // Meeting time
   today: "Aujourd'hui",
@@ -112,6 +123,12 @@ const fr: TranslationStrings = {
   ics_website: "Site web : {{url}}",
   ics_join_short: "Rejoindre : {{url}}",
 
+  // Join by phone
+  call: "Appeler",
+  join_by_phone: "Rejoindre par téléphone",
+  call_phone: "Appeler le {{phone}}",
+  phone_label: "Téléphone :",
+
   // Meeting types
   types: {
     O: "Ouverte",
@@ -169,6 +186,7 @@ const fr: TranslationStrings = {
     G: "Gay",
     L: "Lesbienne",
     T: "Transgenre",
+    NB: "Non binaire",
     SEN: "Séniors",
     Y: "Jeunes",
     POC: "Personnes de couleur",
