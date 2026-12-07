@@ -97,41 +97,45 @@ if (fs.existsSync(zipFilePath)) {
 function stamp(file, pattern, replacement) {
   const text = fs.readFileSync(file, 'utf-8');
   if (!pattern.test(text)) {
-    console.error(`❌ Could not find the version line in ${file}`);
-    process.exit(1);
+    throw new Error(
+      `Could not find the version line in wordpress-plugin/${path.basename(file)}`
+    );
   }
   fs.writeFileSync(file, text.replace(pattern, replacement));
 }
 
+// The temporary copy is removed on success and on every failure below
 const stampDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oiaa-plugin-'));
-fs.cpSync(path.join(rootDir, 'wordpress-plugin'), stampDir, { recursive: true });
-stamp(
-  path.join(stampDir, 'oiaa-meetings-plugin.php'),
-  /^( \* Version:).*$/m,
-  `$1 ${version}`
-);
-stamp(
-  path.join(stampDir, 'oiaa-meetings-plugin.php'),
-  /(define\('OIAA_MEETINGS_VERSION', ')[^']*('\))/,
-  `$1${version}$2`
-);
-stamp(
-  path.join(stampDir, 'readme.txt'),
-  /^(Stable tag:).*$/m,
-  `$1 ${version}`
-);
-
-// Create zip (using system zip command)
 try {
-  execSync(`zip -r "${zipFilePath}" . -x "*.DS_Store"`, {
-    cwd: stampDir,
-    stdio: 'inherit',
-  });
-  console.log('✅ Plugin zip created\n');
-} catch (error) {
-  console.error('❌ Zip creation failed:', error.message);
-  console.error('Note: This requires the zip command. On Windows, you may need to install it separately.');
-  process.exit(1);
+  fs.cpSync(path.join(rootDir, 'wordpress-plugin'), stampDir, { recursive: true });
+  stamp(
+    path.join(stampDir, 'oiaa-meetings-plugin.php'),
+    /^( \* Version:).*$/m,
+    `$1 ${version}`
+  );
+  stamp(
+    path.join(stampDir, 'oiaa-meetings-plugin.php'),
+    /(define\('OIAA_MEETINGS_VERSION', ')[^']*('\))/,
+    `$1${version}$2`
+  );
+  stamp(
+    path.join(stampDir, 'readme.txt'),
+    /^(Stable tag:).*$/m,
+    `$1 ${version}`
+  );
+
+  // Create zip (using system zip command)
+  try {
+    execSync(`zip -r "${zipFilePath}" . -x "*.DS_Store"`, {
+      cwd: stampDir,
+      stdio: 'inherit',
+    });
+    console.log('✅ Plugin zip created\n');
+  } catch (error) {
+    console.error('❌ Zip creation failed:', error.message);
+    console.error('Note: This requires the zip command. On Windows, you may need to install it separately.');
+    throw error;
+  }
 } finally {
   fs.rmSync(stampDir, { recursive: true, force: true });
 }
