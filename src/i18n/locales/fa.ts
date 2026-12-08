@@ -47,7 +47,9 @@ const fa: TranslationStrings = {
 
   // Meeting list
   meetings: "جلسات",
-  meetings_summary: "(مجموع {{total}} نتیجه؛ {{shown}} بارگذاری شده.)",
+  meetings_summary: "(مجموع {{total}} نتیجه.)",
+  meetings_summary_at_limit:
+    "(نمایش {{limit, number}} نتیجه اول. برای دیدن بیشتر، فیلترها را محدودتر کنید.)",
   no_results: "جلسه‌ای با معیارهای شما یافت نشد.",
   meetings_load_failed:
     "در حال حاضر بارگذاری جلسات ممکن نیست. لطفاً لحظه‌ای دیگر دوباره امتحان کنید.",

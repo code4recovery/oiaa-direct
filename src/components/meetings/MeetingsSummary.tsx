@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 
+import { getMeetingsSummary } from "@/utils/meetings-utils"
 import {
   Box,
   Heading,
@@ -7,12 +8,10 @@ import {
 } from "@chakra-ui/react"
 
 export interface MeetingsSummaryProps {
-  shownCount: number
   totalMeetings: number
 }
 
 export function MeetingsSummary({
-  shownCount,
   totalMeetings,
 }: MeetingsSummaryProps) {
   const { t } = useTranslation()
@@ -36,7 +35,7 @@ export function MeetingsSummary({
           ml={2}
           fontWeight="normal"
         >
-          {t("meetings_summary", { total: totalMeetings, shown: shownCount })}
+          {getMeetingsSummary(t, totalMeetings)}
         </Text>
       </Heading>
     </Box>

@@ -4,7 +4,12 @@ import {
   test,
 } from "vitest"
 
+import i18n from "@/i18n"
+
 import {
+  buildMeetingsQueryString,
+  getMeetingsSummary,
+  MEETINGS_LIMIT,
   shuffleWithinTimeSlots,
   toggleArrayElement,
 } from "./meetings-utils"
@@ -97,5 +102,55 @@ describe("shuffleWithinTimeSlots", () => {
     expect(() => shuffleWithinTimeSlots(unsortedMeetings)).toThrow(
       "Array must be sorted by timeUTC"
     )
+  })
+})
+
+describe("buildMeetingsQueryString", () => {
+  const build = (qs: string) =>
+    new URLSearchParams(buildMeetingsQueryString(new URLSearchParams(qs)))
+
+  test("keeps the page's filters and adds the limit", () => {
+    const params = build("formats=B&start=2025-01-01T10:00:00Z&hours=7")
+    expect(params.get("formats")).toBe("B")
+    expect(params.get("start")).toBe("2025-01-01T10:00:00Z")
+    expect(params.get("hours")).toBe("7")
+    expect(params.get("limit")).toBe("1000")
+  })
+
+  test("asks for the next hour when the page has no filters", () => {
+    expect(build("").has("start")).toBe(true)
+    expect(build("").get("hours")).toBe("1")
+    expect(build("utm_source=newsletter").has("start")).toBe(true)
+  })
+})
+
+describe("getMeetingsSummary", () => {
+  const t = i18n.getFixedT("en")
+
+  test("shows the total below the limit", () => {
+    expect(getMeetingsSummary(t, 999)).toBe("(999 total results.)")
+  })
+
+  test("says it shows the first ones at the limit", () => {
+    expect(getMeetingsSummary(t, 1000)).toBe(
+      "(Showing the first 1,000. Narrow your filters to see more.)"
+    )
+  })
+
+  test("fills in the numbers in every language", () => {
+    const languages = ["en", "es", "fa", "fr", "it", "ja", "pt", "ru"]
+    for (const language of languages) {
+      for (const key of ["meetings_summary", "meetings_summary_at_limit"]) {
+        expect(i18n.exists(key, { lngs: [language] }), `${key} in ${language}`).toBe(true)
+      }
+      const tl = i18n.getFixedT(language)
+      const belowLimit = getMeetingsSummary(tl, 999)
+      const atLimit = getMeetingsSummary(tl, MEETINGS_LIMIT)
+      const limit = new Intl.NumberFormat(language).format(MEETINGS_LIMIT)
+      expect(belowLimit, `below the limit in ${language}`).toContain("999")
+      expect(atLimit, `at the limit in ${language}`).toContain(limit)
+      expect(belowLimit, `below the limit in ${language}`).not.toContain("{{")
+      expect(atLimit, `at the limit in ${language}`).not.toContain("{{")
+    }
   })
 })

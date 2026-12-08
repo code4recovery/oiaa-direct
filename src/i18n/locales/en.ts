@@ -45,7 +45,9 @@ const en: TranslationResource = {
 
   // Meeting list
   meetings: "Meetings",
-  meetings_summary: "({{total}} total results; {{shown}} loaded.)",
+  meetings_summary: "({{total}} total results.)",
+  meetings_summary_at_limit:
+    "(Showing the first {{limit, number}}. Narrow your filters to see more.)",
   no_results: "No meetings found matching your criteria.",
   meetings_load_failed: "We couldn't load meetings right now. Please try again in a moment.",
   meeting_not_found: "Meeting not found",
