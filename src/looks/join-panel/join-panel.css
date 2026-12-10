@@ -1,0 +1,151 @@
+/* Join panel: its colours for light and dark, and its own rules. */
+
+#oiaa-look[data-look="join-panel"] {
+  --r-card: 12px;
+  --r-ctl: 8px;
+  --r-box: 8px;
+  --r-chip: 6px;
+  --page: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface2: #F4F6FA;
+  --hover: #F4F6FA;
+  --border: #D3D9E5;
+  --borderStrong: #7C879C;
+  --text: #18202F;
+  --text2: #4A5468;
+  --text3: #5E687C;
+  --name: #18202F;
+  --link: #2661A7;
+  --linkHover: #01195D;
+  --primary: #01195D;
+  --onPrimary: #FFFFFF;
+  --primaryHover: #0A2A80;
+  --primaryActive: #000F3D;
+  --focus: #2661A7;
+  --accent: #5DE1E5;
+  --time: #2661A7;
+  --chipBg: #F1F3F7;
+  --chipText: #3A4458;
+  --chipBorder: #F1F3F7;
+  --openBg: #DDF4F6;
+  --openText: #0B4F57;
+  --closedBg: #E9E7F6;
+  --closedText: #3A2F7A;
+  --joinBg: #F4F6FA;
+  --joinText: #18202F;
+  --joinBorder: #D3D9E5;
+  --selBg: #01195D;
+  --selText: #FFFFFF;
+  --inputBg: #FFFFFF;
+  --warnBg: #FFF4E5;
+  --warnText: #6B3600;
+  --warnBorder: #B26A00;
+  --skeleton: #E5E9F1;
+  --panelBg: #01195D;
+  --panelText: #FFFFFF;
+  --panelText2: #C9D3F2;
+  --panelCaption: #5DE1E5;
+  --panelBoxBg: #12297A;
+  --panelBoxBorder: #3A4F9C;
+}
+
+#oiaa-look[data-look="join-panel"][data-mode="dark"] {
+  --page: #0C101B;
+  --surface: #141A29;
+  --surface2: #1B2236;
+  --hover: #1B2236;
+  --border: #2A3350;
+  --borderStrong: #6D799E;
+  --text: #ECEFF6;
+  --text2: #B5BDD0;
+  --text3: #97A2B9;
+  --name: #FFFFFF;
+  --link: #9CC2FF;
+  --linkHover: #C5DBFF;
+  --primary: #5DE1E5;
+  --onPrimary: #01195D;
+  --primaryHover: #8AEBEE;
+  --primaryActive: #3FC9CE;
+  --focus: #5DE1E5;
+  --accent: #5DE1E5;
+  --time: #9CC2FF;
+  --chipBg: #222A3F;
+  --chipText: #C8D0E0;
+  --chipBorder: #222A3F;
+  --openBg: #0E3A40;
+  --openText: #9DEBEF;
+  --closedBg: #2A2456;
+  --closedText: #CFC8FF;
+  --joinBg: #1B2236;
+  --joinText: #ECEFF6;
+  --joinBorder: #2F3A5C;
+  --selBg: #5DE1E5;
+  --selText: #01195D;
+  --inputBg: #0F1422;
+  --warnBg: #3A2708;
+  --warnText: #FFD9A0;
+  --warnBorder: #8A5A14;
+  --skeleton: #1E2640;
+  --panelBg: #142A78;
+  --panelText: #FFFFFF;
+  --panelText2: #CBD5F5;
+  --panelCaption: #5DE1E5;
+  --panelBoxBg: #0D1F5E;
+  --panelBoxBorder: #4159AE;
+}
+
+#oiaa-look[data-look="join-panel"] .list { display: flex; flex-direction: column; gap: 16px; }
+/* No overflow: hidden on the card (it would cut off the calendar menu); the panel rounds its own corners. */
+#oiaa-look .m-join-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+#oiaa-look .m-join-panel--nojoin { grid-template-columns: minmax(0, 1fr); }
+#oiaa-look .m-join-panel-info { display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; min-width: 0; }
+#oiaa-look .m-join-panel .m-time { font-size: 14px; color: var(--time); }
+#oiaa-look .m-join-panel .m-time strong { font-weight: 700; }
+#oiaa-look.oiaa .m-join-panel .m-name { margin-top: -6px !important; font-size: 20px !important; }
+#oiaa-look .m-join-panel .t-orig { margin-top: -6px !important; }
+#oiaa-look .m-join-panel > .m-join-panel-join { border-start-end-radius: calc(var(--r-card) - 1px); border-end-end-radius: calc(var(--r-card) - 1px); }
+#oiaa-look .m-join-panel-join { padding: 20px; background: var(--panelBg); color: var(--panelText); gap: 12px; }
+#oiaa-look .m-join-panel-join .join-cap { color: var(--panelCaption); text-transform: uppercase; }
+#oiaa-look.oiaa .m-join-panel-join .btn { width: 100%; min-height: 44px; }
+/* The main button on the panel is cyan with navy text in both modes */
+#oiaa-look.oiaa .m-join-panel-join .btn-primary, #oiaa-look.oiaa .m-join-panel-join .btn-primary:visited { background: #5DE1E5; color: #01195D; }
+#oiaa-look.oiaa .m-join-panel-join .btn-primary:hover { background: #8AEBEE; color: #01195D; }
+#oiaa-look.oiaa .m-join-panel-join .btn-primary:active { background: #3FC9CE; }
+#oiaa-look.oiaa .m-join-panel-join .btn-outline, #oiaa-look.oiaa .m-join-panel-join .btn-outline:visited { color: var(--panelText); border-color: var(--panelText2); }
+#oiaa-look.oiaa .m-join-panel-join .btn-outline:hover { background: var(--panelBoxBg); color: var(--panelText); }
+#oiaa-look .m-join-panel-join .jn { background: var(--panelBoxBg); border-color: var(--panelBoxBorder); color: var(--panelText); font-size: 14px; padding: 10px 12px; }
+#oiaa-look.oiaa .m-join-panel-join .jn a { color: var(--panelCaption); }
+#oiaa-look .m-join-panel-join :focus-visible { outline-color: #5DE1E5; }
+#oiaa-look .m-join-panel-join .sk { background: var(--panelBoxBorder); }
+#oiaa-look[data-look="join-panel"] .mp-join-panel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+#oiaa-look[data-look="join-panel"] .mp-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+#oiaa-look[data-look="join-panel"] .mp-main > .acts { margin-top: -8px; }
+#oiaa-look[data-look="join-panel"] .mp-aside { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 76px); }
+#oiaa-look[data-look="join-panel"] .mp-aside .m-join-panel-join,
+#oiaa-look[data-look="join-panel"] .mp-join-panel-phone .m-join-panel-join { border-radius: var(--r-card); }
+#oiaa-look[data-look="join-panel"] .mp-aside .m-join-panel-join { padding: 24px; }
+#oiaa-look[data-look="join-panel"] .mp-aside .jn { font-size: 15px; }
+#oiaa-look[data-look="join-panel"] .mp-join-panel-phone { display: none; }
+#oiaa-look[data-look="join-panel"] .mp-join-panel .mp-sec,
+#oiaa-look[data-look="join-panel"] .mp-join-panel .facts { padding-top: 24px; border-top: 1px solid var(--border); margin-top: 0; }
+#oiaa-look[data-look="join-panel"] .mp-join-panel .facts { flex-direction: row; flex-wrap: wrap; gap: 14px 32px; }
+#oiaa-look[data-look="join-panel"] .mp-times .mp-t1 strong { color: var(--time); }
+
+@media (max-width: 1023px) {
+  #oiaa-look .m-join-panel { grid-template-columns: minmax(0, 1fr); }
+  #oiaa-look .m-join-panel > .m-join-panel-join { border-radius: 0 0 calc(var(--r-card) - 1px) calc(var(--r-card) - 1px); }
+  #oiaa-look[data-look="join-panel"] .mp-join-panel { grid-template-columns: minmax(0, 1fr); }
+  #oiaa-look[data-look="join-panel"] .mp-aside { display: none; }
+  #oiaa-look[data-look="join-panel"] .mp-join-panel-phone { display: block; }
+}
+
+@media (max-width: 767px) {
+  #oiaa-look .m-join-panel-info { padding: 16px; }
+  #oiaa-look .m-join-panel-join { padding: 16px; }
+}
