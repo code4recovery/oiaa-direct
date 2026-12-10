@@ -10,12 +10,17 @@ import {
 import {
   afterEach,
   beforeEach,
+  describe,
   expect,
   test,
   vi,
 } from "vitest"
 
 import type { Meeting } from "@/meetingTypes"
+import {
+  getCurrentDay,
+  getCurrentTimeFrame,
+} from "@/utils/filter-utils"
 
 import { ListPage } from "./ListPage"
 import type {
@@ -221,4 +226,110 @@ test("a new answer at the same address without Retry keeps the list on screen un
   })
   await settle()
   expect(drawn()).toBeDefined()
+})
+
+describe("Back and Forward: every control shows the filter of the address, as the list does", () => {
+  const today = getCurrentDay()
+  const otherDay = today === "saturday" ? "sunday" : "saturday"
+  const otherTimeFrame = getCurrentTimeFrame() === "night" ? "morning" : "night"
+
+  const settle = async () => {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+  }
+  const selects = () => [...container.querySelectorAll<HTMLSelectElement>(".fbar select")]
+  const choose = async (index: number, value: string) => {
+    await act(async () => {
+      const element = selects()[index]
+      element.value = value
+      element.dispatchEvent(new Event("change", { bubbles: true }))
+      await Promise.resolve()
+    })
+    await settle()
+  }
+  const toggle = () => {
+    const element = container.querySelector<HTMLButtonElement>(".fbar button.sw")
+    if (!element) throw new Error("No Scheduled / Ongoing toggle")
+    return element
+  }
+  const searchBox = () => {
+    const element = container.querySelector<HTMLInputElement>('.fbar input[type="search"]')
+    if (!element) throw new Error("No search box")
+    return element
+  }
+  const type = async (text: string) => {
+    const value = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")
+    await act(async () => {
+      value?.set?.call(searchBox(), text)
+      searchBox().dispatchEvent(new Event("input", { bubbles: true }))
+      await Promise.resolve()
+    })
+  }
+  const address = () => router.state.location.search
+
+  test("the day and the time frame", async () => {
+    expect(selects().map((element) => element.value)).toEqual([today, getCurrentTimeFrame()])
+    await choose(0, otherDay)
+    await choose(1, otherTimeFrame)
+    expect(address()).toContain("start=")
+    expect(selects().map((element) => element.value)).toEqual([otherDay, otherTimeFrame])
+
+    await go(-1)
+    expect(selects().map((element) => element.value)).toEqual([otherDay, getCurrentTimeFrame()])
+    await go(-1)
+    expect(address()).toBe("")
+    expect(selects().map((element) => element.value)).toEqual([today, getCurrentTimeFrame()])
+    await go(1)
+    expect(selects().map((element) => element.value)).toEqual([otherDay, getCurrentTimeFrame()])
+  })
+
+  test("an hour chosen in the Time list", async () => {
+    await choose(1, "07:00")
+    expect(selects()[1].value).toBe("07:00")
+    await go(-1)
+    await go(1)
+    expect(selects()[1].value).toBe("07:00")
+  })
+
+  test("the Scheduled / Ongoing toggle", async () => {
+    await act(async () => {
+      toggle().click()
+      await Promise.resolve()
+    })
+    await settle()
+    expect(address()).toBe("?scheduled=false")
+    expect(toggle().getAttribute("aria-checked")).toBe("true")
+    expect(selects()).toHaveLength(0)
+
+    await go(-1)
+    expect(toggle().getAttribute("aria-checked")).toBe("false")
+    expect(selects()).toHaveLength(2)
+    await go(1)
+    expect(toggle().getAttribute("aria-checked")).toBe("true")
+  })
+
+  test("the search box", async () => {
+    await go("/?nameQuery=sober")
+    await go("/?nameQuery=step")
+    expect(searchBox().value).toBe("step")
+    await go(-1)
+    expect(searchBox().value).toBe("sober")
+    await go(-1)
+    expect(searchBox().value).toBe("")
+    await go(1)
+    expect(searchBox().value).toBe("sober")
+  })
+
+  test("what the visitor types reaches the address and stays in the box; Back takes it out", async () => {
+    await type("sober")
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 350))
+    })
+    await settle()
+    expect(address()).toBe("?nameQuery=sober")
+    expect(searchBox().value).toBe("sober")
+    await go(-1)
+    expect(searchBox().value).toBe("")
+  })
 })

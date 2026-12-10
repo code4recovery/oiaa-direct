@@ -1,7 +1,4 @@
-import {
-  useCallback,
-  useState,
-} from "react"
+import { useCallback } from "react"
 
 import { useTranslation } from "react-i18next"
 import type { SetURLSearchParams } from "react-router"
@@ -15,6 +12,7 @@ import {
   getCurrentDay,
   getCurrentTimeFrame,
   isScheduledMode,
+  readTimeParams,
   updateQueryParams,
   updateScheduledParam,
   updateTimeParams,
@@ -58,7 +56,8 @@ export const chosenChipCount = (filterParams: URLSearchParams) =>
 
 /**
  * The state and handlers behind the filters: search, Scheduled / Ongoing, day and time, the five groups of
- * chips, Clear Filters. Every choice goes into the page's address (useSearchParams). Shared by Filter.tsx
+ * chips, Clear Filters. Every choice goes into the page's address (useSearchParams), and every control shows
+ * what the address holds, so Back and Forward bring the controls back with the list. Shared by Filter.tsx
  * and the looks' filter forms, so every form behaves the same.
  */
 export function useFilterControls(
@@ -75,12 +74,10 @@ export function useFilterControls(
   const defaultDay = getCurrentDay()
   const defaultTimeFrame = getCurrentTimeFrame()
 
-  const [selectedDay, setSelectedDay] = useState<string>(defaultDay)
-  const [selectedTimeFrame, setSelectedTimeFrame] =
-    useState<string>(defaultTimeFrame)
-  const [showScheduled, setShowScheduled] = useState<boolean>(
-    isScheduledMode(filterParams)
-  )
+  const showScheduled = isScheduledMode(filterParams)
+  const chosenTime = showScheduled ? readTimeParams(filterParams) : undefined
+  const selectedDay = chosenTime?.day ?? defaultDay
+  const selectedTimeFrame = chosenTime?.timeFrame ?? defaultTimeFrame
 
   const facetOptions: FacetOptions = showScheduled ? scheduledFacets : unscheduledFacets
 
@@ -103,8 +100,6 @@ export function useFilterControls(
   )
 
   const handleTimeChange = (day: string, timeFrame: string) => {
-    setSelectedDay(day)
-    setSelectedTimeFrame(timeFrame)
     sendFilterSelectionsToParent((prev: URLSearchParams) =>
       updateTimeParams(prev, day, timeFrame)
     )
@@ -137,18 +132,12 @@ export function useFilterControls(
   }
 
   const handleScheduledChange = (isScheduled: boolean) => {
-    setShowScheduled(isScheduled)
-    setSelectedDay(defaultDay)
-    setSelectedTimeFrame(defaultTimeFrame)
     sendFilterSelectionsToParent(
       updateScheduledParam(new URLSearchParams(), isScheduled)
     )
   }
 
   const clearAllFilters = () => {
-    setSelectedDay(defaultDay)
-    setSelectedTimeFrame(defaultTimeFrame)
-    setShowScheduled(true)
     sendFilterSelectionsToParent(new URLSearchParams())
   }
 

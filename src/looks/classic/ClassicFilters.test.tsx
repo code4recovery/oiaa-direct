@@ -17,6 +17,10 @@ import {
 
 import { ListPage } from "@/looks/shared/ListPage"
 import type { MeetingsListResult } from "@/looks/shared/types"
+import {
+  getCurrentDay,
+  getCurrentTimeFrame,
+} from "@/utils/filter-utils"
 
 import { classic } from "@/looks/classic"
 
@@ -81,6 +85,14 @@ const start = async (phone = false, address = "/") => {
   await settle()
 }
 
+const go = async (to: string | number) => {
+  await act(async () => {
+    await router.navigate(to as string)
+    await Promise.resolve()
+  })
+  await settle()
+}
+
 const must = <T,>(element: T | null, selector: string): T => {
   if (element === null) throw new Error(`No ${selector}`)
   return element
@@ -94,6 +106,15 @@ const address = () => router.state.location.search
 const click = async (element: HTMLElement | undefined) => {
   await act(async () => {
     element?.click()
+    await Promise.resolve()
+  })
+  await settle()
+}
+const choose = async (index: number, value: string) => {
+  await act(async () => {
+    const element = selects()[index]
+    element.value = value
+    element.dispatchEvent(new Event("change", { bubbles: true }))
     await Promise.resolve()
   })
   await settle()
@@ -184,5 +205,60 @@ describe("Classic's filters on a phone", () => {
   test("while filters are set, the button shows how many", async () => {
     await start(true, "/?formats=B&formats=D")
     expect(find(".cl-open .cl-badge").textContent).toBe("2")
+  })
+})
+
+describe("Back and Forward: every control of Classic shows the filter of the address, as the list does", () => {
+  const today = getCurrentDay()
+  const otherDay = today === "saturday" ? "sunday" : "saturday"
+  const otherTimeFrame = getCurrentTimeFrame() === "night" ? "morning" : "night"
+
+  test("the day and the time", async () => {
+    await start()
+    expect(selects().map((element) => element.value)).toEqual([today, getCurrentTimeFrame()])
+    await choose(0, otherDay)
+    await choose(1, otherTimeFrame)
+    expect(selects().map((element) => element.value)).toEqual([otherDay, otherTimeFrame])
+    await go(-1)
+    expect(selects().map((element) => element.value)).toEqual([otherDay, getCurrentTimeFrame()])
+    await go(-1)
+    expect(address()).toBe("")
+    expect(selects().map((element) => element.value)).toEqual([today, getCurrentTimeFrame()])
+    await go(1)
+    expect(selects().map((element) => element.value)).toEqual([otherDay, getCurrentTimeFrame()])
+  })
+
+  test("Scheduled and Ongoing", async () => {
+    await start()
+    await click(radios()[1])
+    expect(radios().map((radio) => radio.checked)).toEqual([false, true])
+    await go(-1)
+    expect(radios().map((radio) => radio.checked)).toEqual([true, false])
+    expect(selects()).toHaveLength(2)
+    await go(1)
+    expect(radios().map((radio) => radio.checked)).toEqual([false, true])
+  })
+
+  test("a filter of a group", async () => {
+    await start()
+    await click(chip("Discussion"))
+    await click(chip("Open"))
+    expect(address()).toBe("?formats=D&type=O")
+    await go(-1)
+    expect([chip("Discussion"), chip("Open")].map((b) => b?.getAttribute("aria-pressed"))).toEqual(["true", "false"])
+    await go(-1)
+    expect(chip("Discussion")?.getAttribute("aria-pressed")).toBe("false")
+  })
+
+  test("the search box", async () => {
+    await start()
+    await go("/?nameQuery=sober")
+    await go("/?nameQuery=step")
+    const box = () => must(container.querySelector<HTMLInputElement>(".cl-search input"), ".cl-search input")
+    expect(box().value).toBe("step")
+    await go(-1)
+    expect(box().value).toBe("sober")
+    await go(-1)
+    expect(box().value).toBe("")
   })
 })

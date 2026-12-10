@@ -155,6 +155,26 @@ export function updateTimeParams(
   return next
 }
 
+/**
+ * The Day and Time choices an address was made from: updateTimeParams read backwards, in the visitor's own
+ * time zone. Undefined when the address has no start, or one that none of the choices makes.
+ */
+export function readTimeParams(params: URLSearchParams): { day: string; timeFrame: string } | undefined {
+  const start = params.get("start")
+  if (!start) return undefined
+  const local = DateTime.fromISO(start).toLocal()
+  if (!local.isValid) return undefined
+  const day = Object.keys(WEEKDAY_MAP).find((name) => WEEKDAY_MAP[name] === local.weekday)
+  const time = local.toFormat("HH:mm")
+  const hours = Number(params.get("hours"))
+  const frame = (Object.keys(TIME_FRAMES) as TimeFrame[]).find(
+    (name) => TIME_FRAMES[name].start === time && TIME_FRAMES[name].hours === hours
+  )
+  // One of the 24 hours of the Time list (a one-hour window)
+  const timeFrame = frame ?? (local.minute === 0 && hours === DEFAULT_HOURS_WINDOW ? time : undefined)
+  return day && timeFrame ? { day, timeFrame } : undefined
+}
+
 export function isScheduledMode(params: URLSearchParams): boolean {
   return params.get("scheduled") !== "false"
 }
