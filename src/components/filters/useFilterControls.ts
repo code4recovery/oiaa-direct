@@ -57,8 +57,8 @@ export const chosenChipCount = (filterParams: URLSearchParams) =>
 /**
  * The state and handlers behind the filters: search, Scheduled / Ongoing, day and time, the five groups of
  * chips, Clear Filters. Every choice goes into the page's address (useSearchParams), and every control shows
- * what the address holds, so Back and Forward bring the controls back with the list. Shared by Filter.tsx
- * and the looks' filter forms, so every form behaves the same.
+ * what the address holds, so Back and Forward bring the controls back with the list. Shared by the looks'
+ * filter forms, so every form behaves the same.
  */
 export function useFilterControls(
   filterParams: URLSearchParams,

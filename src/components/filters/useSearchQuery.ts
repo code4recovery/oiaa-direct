@@ -6,7 +6,7 @@ import {
 
 /**
  * The search box's text. It is sent on 300 ms after the last key; fewer than 3 characters show a warning
- * (updateQueryParams then leaves the filter as it was). Shared by SearchFilter.tsx and the looks' search box.
+ * (updateQueryParams then leaves the filter as it was). Shared by the looks' search boxes.
  *
  * The box shows the search of the page's address: when that changes from outside the box (Back, Forward,
  * Clear Filters, Scheduled / Ongoing), the box takes it, over anything typed and not yet sent. The box's own

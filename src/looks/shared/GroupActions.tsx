@@ -35,7 +35,7 @@ interface CalendarButtonProps {
 }
 
 /**
- * "Add to Calendar" with the plugin's six choices (CalendarActions.tsx): a single event or the weekly series,
+ * "Add to Calendar" with the plugin's six choices: a single event or the weekly series,
  * each as an .ics file, in Google or in Outlook. The menu is drawn inside the plugin's area, so the look's
  * colours reach it; it closes on Escape, on a click outside and when focus leaves it.
  */
