@@ -132,6 +132,7 @@ const en: TranslationResource = {
   join_by_phone: "Join by Phone",
   call_phone: "Call {{phone}}",
   phone_label: "Phone:",
+  phone: "Phone",
 
   // Meeting types
   types: {

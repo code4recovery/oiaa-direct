@@ -133,6 +133,7 @@ const pt: TranslationStrings = {
   join_by_phone: "Entrar por telefone",
   call_phone: "Ligar para {{phone}}",
   phone_label: "Telefone:",
+  phone: "Telefone",
 
   // Meeting types
   types: {

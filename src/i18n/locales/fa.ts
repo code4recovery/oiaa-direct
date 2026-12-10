@@ -134,6 +134,7 @@ const fa: TranslationStrings = {
   join_by_phone: "پیوستن با تلفن",
   call_phone: "تماس با \u2066{{phone}}\u2069",
   phone_label: "تلفن:",
+  phone: "تلفن",
 
   // Meeting types
   types: {

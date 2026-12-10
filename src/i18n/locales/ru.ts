@@ -133,6 +133,7 @@ const ru: TranslationStrings = {
   join_by_phone: "Подключиться по телефону",
   call_phone: "Позвонить: {{phone}}",
   phone_label: "Телефон:",
+  phone: "Телефон",
 
   // Meeting types
   types: {

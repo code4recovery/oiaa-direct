@@ -131,6 +131,7 @@ const ja: TranslationStrings = {
   join_by_phone: "電話で参加",
   call_phone: "{{phone}} に電話",
   phone_label: "電話：",
+  phone: "電話",
 
   // Meeting types
   types: {

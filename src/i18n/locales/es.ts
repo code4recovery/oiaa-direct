@@ -135,6 +135,7 @@ const es: TranslationStrings = {
   join_by_phone: "Unirse por teléfono",
   call_phone: "Llamar al {{phone}}",
   phone_label: "Teléfono:",
+  phone: "Teléfono",
 
   // Meeting types
   types: {
