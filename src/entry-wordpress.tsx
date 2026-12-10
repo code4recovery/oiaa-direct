@@ -12,8 +12,9 @@ import { createBrowserRouter, RouterProvider, useLoaderData } from "react-router
 
 import { NotConfigured } from "@/components/NotConfigured"
 import { NotFound } from "@/components/NotFound"
+import { PageScroll } from "@/components/PageScroll"
 import { RouteError } from "@/components/RouteError"
-import { Provider } from "@/components/ui/provider"
+import { LooksProvider } from "@/looks/page-area"
 import { getApiUrl } from "@/getData"
 import MeetingsFiltered, { clientLoader as meetingsClientLoader } from "@/routes/meetings-filtered"
 import GroupInfo, { clientLoader as groupInfoClientLoader } from "@/routes/group-info"
@@ -25,6 +26,8 @@ declare global {
     OIAA_CONFIG?: {
       apiUrl?: string
       colorMode?: "light" | "dark" | "system"
+      /** The setting "Look": classic, full-cards, join-panel or reading (src/looks/looks.ts) */
+      look?: string
       basePath?: string
       language?: string
     }
@@ -54,21 +57,22 @@ const createRouter = () => createBrowserRouter([
   {
     // One error page for all routes: a loader that throws (API down) or a page that throws while rendering.
     errorElement: <RouteError />,
+    element: <PageScroll />,
     children: [
       {
         path: "/",
         element: <MeetingsFilteredWrapper />,
-        loader: async ({ request }) => {
+        loader: ({ request }) => {
           // Adapt clientLoader to work with browser router loader signature
-          return meetingsClientLoader({ request, params: {}, serverLoader: async () => undefined })
+          return meetingsClientLoader({ request, params: {}, serverLoader: () => Promise.resolve(undefined) })
         },
       },
       {
         path: "/group-info/:slug",
         element: <GroupInfoWrapper />,
-        loader: async ({ params, request }) => {
+        loader: ({ params, request }) => {
           // Adapt clientLoader to work with browser router's loader signature
-          return groupInfoClientLoader({ request, params: params, serverLoader: async () => undefined })
+          return groupInfoClientLoader({ request, params: params, serverLoader: () => Promise.resolve(undefined) })
         },
       },
       {
@@ -106,9 +110,9 @@ function initWordPressMeetings() {
   const root = ReactDOM.createRoot(container)
   root.render(
     <React.StrictMode>
-      <Provider defaultTheme={defaultColorMode}>
+      <LooksProvider defaultTheme={defaultColorMode} look={window.OIAA_CONFIG?.look}>
         {router ? <RouterProvider router={router} /> : <NotConfigured />}
-      </Provider>
+      </LooksProvider>
     </React.StrictMode>
   )
 }

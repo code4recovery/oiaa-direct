@@ -1,58 +1,47 @@
 import { useEffect } from "react"
 
-import { useTranslation } from "react-i18next"
 import {
-  useRevalidator,
+  useLocation,
+  useNavigate,
+  useNavigation,
   useRouteError,
 } from "react-router"
 
-import { Layout } from "@/components/Layout"
-import { BackToMeetings } from "@/components/NotFound"
+import { PageArea } from "@/looks/page-area"
+import { statesOf } from "@/looks/shared/look-states"
 import { logError } from "@/utils/logger"
-import {
-  Box,
-  Button,
-  Flex,
-  Text,
-} from "@chakra-ui/react"
 
 /**
  * The error page for both route tables (routes.ts via routes/layout.tsx, and entry-wordpress.tsx).
- * Shown when a loader throws (Central-Query down or answering 500) or a page throws while rendering.
+ * Shown when a loader's answer fails (Central-Query down or answering 500) or a page throws while rendering.
  * The error goes to Sentry through logError.
  */
 export function RouteError() {
-  const { t } = useTranslation()
   const error = useRouteError()
-  const revalidator = useRevalidator()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const navigation = useNavigation()
+
+  // Retry goes to the same address again. Not revalidate(): the loaders answer at once (the meeting comes
+  // later, through <Await>), so a revalidation is over before the page is drawn again, and this error page
+  // then never lets go of its error. A new visit to the address always does.
+  const retry = () => {
+    void navigate(
+      { pathname: location.pathname, search: location.search },
+      { replace: true, preventScrollReset: true }
+    )
+  }
 
   useEffect(() => {
     logError(error, "route error")
   }, [error])
 
   return (
-    <Layout>
-      <Box
-        p={4}
-        borderRadius="md"
-        bg="orange.50"
-        color="orange.800"
-        _dark={{ bg: "orange.900", color: "orange.100" }}
-      >
-        <Text>{t("page_load_failed")}</Text>
-        <Flex gap={2} mt={3} flexWrap="wrap">
-          <Button
-            size="sm"
-            variant="outline"
-            colorPalette="orange"
-            onClick={() => void revalidator.revalidate()}
-            loading={revalidator.state === "loading"}
-          >
-            {t("retry")}
-          </Button>
-          <BackToMeetings />
-        </Flex>
-      </Box>
-    </Layout>
+    <PageArea>
+      {(look) => {
+        const states = statesOf(look)
+        return <states.PageFailed onRetry={retry} busy={navigation.state === "loading"} />
+      }}
+    </PageArea>
   )
 }

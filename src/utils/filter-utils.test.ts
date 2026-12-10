@@ -1,6 +1,10 @@
 import {
+  DAY_KEYS,
   DEFAULT_HOURS_WINDOW,
   createTimeFilterParams,
+  hourlyOptions,
+  readTimeParams,
+  TIME_FRAME_KEYS,
   updateTimeParams,
 } from "./filter-utils"
 import {
@@ -134,5 +138,25 @@ describe("updateTimeParams — hours at URLSearchParams boundary", () => {
     const hoursStr = params.get("hours")
     expect(hoursStr).not.toBeNull()
     expect(Number.isNaN(parseInt(hoursStr ?? "", 10))).toBe(false)
+  })
+})
+
+describe("readTimeParams: the Day and Time an address was made from (Back shows them again)", () => {
+  test("every day with every part of the day and every hour comes back as chosen", () => {
+    pinToMondayNight()
+    const times = [...TIME_FRAME_KEYS.map(({ value }) => value), ...hourlyOptions().map(({ value }) => value)]
+    for (const { value: day } of DAY_KEYS) {
+      for (const timeFrame of times) {
+        const params = updateTimeParams(new URLSearchParams("formats=B"), day, timeFrame)
+        expect(readTimeParams(params), `${day} ${timeFrame}`).toEqual({ day, timeFrame })
+      }
+    }
+  })
+
+  test("no start in the address, or one no choice makes: nothing", () => {
+    expect(readTimeParams(new URLSearchParams(""))).toBeUndefined()
+    expect(readTimeParams(new URLSearchParams("nameQuery=sober"))).toBeUndefined()
+    expect(readTimeParams(new URLSearchParams("start=yesterday&hours=4"))).toBeUndefined()
+    expect(readTimeParams(new URLSearchParams("start=2026-12-13T01:30:00.000Z&hours=1"))).toBeUndefined()
   })
 })

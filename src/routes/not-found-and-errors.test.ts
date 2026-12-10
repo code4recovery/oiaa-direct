@@ -81,7 +81,7 @@ describe("group-info loader", () => {
     )
     const result = await groupInfoLoader(
       loaderArgs("http://localhost/group-info/no-such-meeting", { slug: "no-such-meeting" })
-    )
+    ).page
     expect(result).toEqual({ found: false })
   })
 
@@ -91,7 +91,7 @@ describe("group-info loader", () => {
       http.get(`${API}/some-meeting/related-group-info`, answer500)
     )
     await expect(
-      groupInfoLoader(loaderArgs("http://localhost/group-info/some-meeting", { slug: "some-meeting" }))
+      groupInfoLoader(loaderArgs("http://localhost/group-info/some-meeting", { slug: "some-meeting" })).page
     ).rejects.toBeInstanceOf(ApiError)
   })
 
@@ -103,7 +103,7 @@ describe("group-info loader", () => {
     )
     const result = await groupInfoLoader(
       loaderArgs("http://localhost/group-info/a-meeting", { slug: "a-meeting" })
-    )
+    ).page
     expect(result).toMatchObject({ found: true, meeting: { slug: "a-meeting" }, group })
   })
 })
@@ -111,7 +111,7 @@ describe("group-info loader", () => {
 describe("meetings list loader", () => {
   test("says the load failed instead of returning an empty list, and logs it", async () => {
     server.use(http.get(`${API}/`, answer500))
-    const result = await meetingsLoader(loaderArgs("http://localhost/?nameQuery=down"))
+    const result = await meetingsLoader(loaderArgs("http://localhost/?nameQuery=down")).list
     expect(result).toEqual({ meetings: [], loadFailed: true })
     expect(logError).toHaveBeenCalledOnce()
   })
@@ -119,9 +119,9 @@ describe("meetings list loader", () => {
   test("doesn't cache a failure: the next call (Retry) asks the API again", async () => {
     server.use(http.get(`${API}/`, answer500, { once: true }))
     const url = "http://localhost/?nameQuery=retry"
-    const first = await meetingsLoader(loaderArgs(url))
+    const first = await meetingsLoader(loaderArgs(url)).list
     expect(first.loadFailed).toBe(true)
-    const second = await meetingsLoader(loaderArgs(url))
+    const second = await meetingsLoader(loaderArgs(url)).list
     expect(second.loadFailed).toBe(false)
     expect(second.meetings).toHaveLength(3)
   })
@@ -129,16 +129,38 @@ describe("meetings list loader", () => {
   test("a 200 answer that isn't a list is a failure, and isn't cached", async () => {
     server.use(http.get(`${API}/`, () => HttpResponse.json({}), { once: true }))
     const url = "http://localhost/?nameQuery=not-a-list"
-    expect(await meetingsLoader(loaderArgs(url))).toEqual({ meetings: [], loadFailed: true })
-    const second = await meetingsLoader(loaderArgs(url))
+    expect(await meetingsLoader(loaderArgs(url)).list).toEqual({ meetings: [], loadFailed: true })
+    const second = await meetingsLoader(loaderArgs(url)).list
     expect(second.loadFailed).toBe(false)
     expect(second.meetings).toHaveLength(3)
   })
 
   test("an empty answer is still 'no results', not a failure", async () => {
     server.use(http.get(`${API}/`, () => HttpResponse.json([])))
-    const result = await meetingsLoader(loaderArgs("http://localhost/?nameQuery=nothing"))
+    const result = await meetingsLoader(loaderArgs("http://localhost/?nameQuery=nothing")).list
     expect(result).toEqual({ meetings: [], loadFailed: false })
     expect(logError).not.toHaveBeenCalled()
+  })
+})
+
+describe("loaders answer at once (the page draws before the meetings arrive)", () => {
+  test("the list's loader gives back a promise of the meetings, not the meetings", async () => {
+    const result = meetingsLoader(loaderArgs("http://localhost/?nameQuery=at-once"))
+    expect(result).not.toBeInstanceOf(Promise)
+    expect(result.list).toBeInstanceOf(Promise)
+    expect((await result.list).loadFailed).toBe(false)
+  })
+
+  test("a meeting page's loader gives back a promise of the meeting", async () => {
+    server.use(
+      http.get(`${API}/b-meeting`, () => HttpResponse.json({ slug: "b-meeting", name: "B" })),
+      http.get(`${API}/b-meeting/related-group-info`, () =>
+        HttpResponse.json({ groupInfo: { _id: "g", name: "G" }, groupMeetings: [] })
+      )
+    )
+    const result = groupInfoLoader(loaderArgs("http://localhost/group-info/b-meeting", { slug: "b-meeting" }))
+    expect(result).not.toBeInstanceOf(Promise)
+    expect(result.page).toBeInstanceOf(Promise)
+    expect(await result.page).toMatchObject({ found: true })
   })
 })

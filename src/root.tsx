@@ -4,7 +4,7 @@ import { StrictMode } from "react"
 
 import { Outlet, Scripts, ScrollRestoration } from "react-router"
 
-import { Provider } from "@/components/ui/provider"
+import { LooksProvider } from "@/looks/page-area"
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,9 +27,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function Root() {
   return (
     <StrictMode>
-      <Provider>
+      {/* Outside WordPress the look comes from VITE_LOOK (for example VITE_LOOK=reading in a .env.local) */}
+      <LooksProvider look={import.meta.env.VITE_LOOK as string | undefined}>
         <Outlet />
-      </Provider>
+      </LooksProvider>
     </StrictMode>
   )
 }

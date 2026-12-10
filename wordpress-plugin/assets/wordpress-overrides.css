@@ -380,6 +380,9 @@ body.admin-bar #oiaa-meetings-root {
   /* Force the off-canvas-wrapper to not reserve space for sidebar */
   .off-canvas-wrapper {
     overflow: hidden !important;
+    /* clip cuts off the same overflow without making a scroll box, so sticky parts of the
+       page (the filter column, at exactly 768px) still stick to the screen; older browsers keep hidden */
+    overflow: clip !important;
   }
 
   /* Relax parent container constraints on mobile */
@@ -392,6 +395,7 @@ body.admin-bar #oiaa-meetings-root {
     width: 100% !important;
     max-width: 100% !important;
     overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   /* ============================================================

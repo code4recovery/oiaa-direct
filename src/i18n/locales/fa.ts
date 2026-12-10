@@ -59,6 +59,12 @@ const fa: TranslationStrings = {
   page_not_found_text: "در این نشانی صفحه‌ای وجود ندارد. می‌توانید جلسه را در فهرست پیدا کنید.",
   page_load_failed: "هنگام بارگذاری این صفحه خطایی رخ داد. لطفاً لحظه‌ای دیگر دوباره امتحان کنید.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "نحوه پیوستن",
+  show_more: "نمایش بیشتر",
+  show_less: "نمایش کمتر",
+  loading_meetings: "در حال بارگذاری جلسات…",
+
   // Meeting time
   today: "امروز",
   tomorrow: "فردا",
@@ -128,6 +134,7 @@ const fa: TranslationStrings = {
   join_by_phone: "پیوستن با تلفن",
   call_phone: "تماس با \u2066{{phone}}\u2069",
   phone_label: "تلفن:",
+  phone: "تلفن",
 
   // Meeting types
   types: {

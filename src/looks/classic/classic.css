@@ -1,0 +1,420 @@
+/*
+ * Classic: the meeting page OIAA had before this plugin, read from aa-intergroup.org/meetings/ on 2026-12-09.
+ * Always light. The numbers are the old page's computed styles: Chakra UI 2's colours, and a few changed for
+ * contrast (the time, the join notes, the tags, the group's links, the focus outline).
+ *
+ * Every rule starts at #oiaa-look.oiaa[data-look="classic"]: one class more than the shared rules of
+ * shared/looks.css, so Classic's win where both reach the same element (the summary line, the notes, the calendar
+ * menu). !important is used only against !important: wordpress-overrides.css (the margins of every p, heading and
+ * li, the size, weight and line height of headings, the padding of buttons with an icon, the colour of selects),
+ * and the shared rules that answer it.
+ */
+
+/* ---------- the area ---------- */
+#oiaa-look.oiaa[data-look="classic"] {
+  --white: #ffffff;
+  --gray-50: #f7fafc;
+  --gray-100: #edf2f7;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e0;
+  --gray-500: #718096; /* icons only: 4.0 to 1 on white is not enough for text */
+  --gray-600: #4a5568;
+  --gray-800: #1a202c;
+  --gray-900: #171923;
+  --blue-100: #bee3f8;
+  --blue-500: #3182ce;
+  --blue-600: #2b6cb0;
+  --blue-700: #2c5282;
+  --red-600: #c53030;
+  --field-text: #0a0a0a; /* OIAA's theme gives selects and placeholders this near-black */
+  --quiet: #64748b; /* the time, the join notes, the tags: the old page's #718096 made dark enough for 4.5 to 1 */
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  /* What the shared rules read, in Classic's colours */
+  --page: var(--white);
+  --surface: var(--white);
+  --hover: var(--gray-100);
+  --text: var(--gray-800);
+  --text2: var(--gray-600);
+  --link: currentColor;
+  --linkHover: var(--blue-600);
+  --focus: var(--blue-500);
+
+  color-scheme: light;
+  background: var(--white);
+  color: var(--gray-800);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+#oiaa-look.oiaa[data-look="classic"] .wrap { max-width: 1240px; padding: 12px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-ic { display: block; flex: none; }
+#oiaa-look.oiaa[data-look="classic"] :focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; box-shadow: none; }
+#oiaa-look.oiaa[data-look="classic"] :is(.cl-jn, .notes, .m-name, .mp-name, .cl-group-name, .cl-group-row) * { overflow-wrap: inherit; }
+
+/* the list page: the meetings, and the filters on the right from 768px; on a phone the filters come first */
+#oiaa-look.oiaa[data-look="classic"] .layout--own { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+#oiaa-look.oiaa[data-look="classic"] .layout--own.layout--phone { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+/* a meeting's page and its states stand in the list's column, so the card does not move sideways */
+@media (min-width: 768px) {
+  #oiaa-look.oiaa[data-look="classic"] .wrap { padding: 24px; }
+  #oiaa-look.oiaa[data-look="classic"] .cl-col { margin-inline-end: 324px; }
+}
+
+/* ---------- buttons: 40px high, 16px/600, radius 6, an 18px icon 8px before the word ---------- */
+#oiaa-look.oiaa[data-look="classic"] .cl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 40px;
+  margin: 0;
+  padding: 0 16px !important;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-decoration: none !important;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.2s;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--blue,
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--blue:visited { background: var(--blue-600); color: var(--white); }
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--blue:is(:hover, :active) { background: var(--blue-700); color: var(--white); }
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--grey,
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--grey:visited { background: var(--gray-100); color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--grey:hover { background: var(--gray-200); color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .cl-btn--grey:is(:active, [aria-expanded="true"]) { background: var(--gray-300); }
+#oiaa-look.oiaa[data-look="classic"] .cl-btn[disabled] { cursor: progress; opacity: 0.75; }
+#oiaa-look.oiaa[data-look="classic"] .cl-badge {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-btn .cl-badge { background: var(--white); }
+
+/* ---------- the filter column ---------- */
+#oiaa-look.oiaa[data-look="classic"] .cl-filters { display: flex; flex-direction: column; gap: 16px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-panel { display: flex; flex-direction: column; gap: 20px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-open { width: 100%; }
+@media (min-width: 768px) {
+  #oiaa-look.oiaa[data-look="classic"] .cl-filters,
+  #oiaa-look.oiaa[data-look="classic"] .cl-panel { gap: 32px; }
+}
+
+/* fields: 40px, border gray.300, radius 6; the search's text gray.600, a select's and the placeholder near-black */
+#oiaa-look.oiaa[data-look="classic"] .cl-search { position: relative; color: var(--gray-600); }
+#oiaa-look.oiaa[data-look="classic"] .cl-search-ic {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-inp {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0 !important;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  background: var(--white) !important;
+  background-image: none !important;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#oiaa-look.oiaa[data-look="classic"] input.cl-inp { padding: 0 16px 0 36px; padding-inline: 36px 16px; color: var(--gray-600) !important; -webkit-appearance: none; appearance: none; }
+#oiaa-look.oiaa[data-look="classic"] input.cl-inp::placeholder { color: var(--field-text) !important; opacity: 1; }
+#oiaa-look.oiaa[data-look="classic"] .cl-inp:focus { border-color: var(--gray-300); box-shadow: none; }
+#oiaa-look.oiaa[data-look="classic"] .cl-inp:focus-visible { border-color: var(--blue-500); box-shadow: 0 0 0 1px var(--blue-500); outline: 2px solid transparent; }
+#oiaa-look.oiaa[data-look="classic"] .cl-hint { margin: 4px 0 0 !important; font-size: 14px; line-height: 1.5; color: var(--red-600); }
+#oiaa-look.oiaa[data-look="classic"] .cl-sel { position: relative; display: block; margin: 0; font-size: 16px; line-height: 1.5; }
+#oiaa-look.oiaa[data-look="classic"] select.cl-inp {
+  padding: 0 32px 0 16px;
+  padding-inline: 16px 32px;
+  color: var(--field-text) !important;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+#oiaa-look.oiaa[data-look="classic"] select.cl-inp option { color: var(--gray-800) !important; background: var(--white) !important; }
+#oiaa-look.oiaa[data-look="classic"] .cl-sel > .cl-ic {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8px;
+  color: var(--gray-500);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* a filter: 14px/600 gray.600 on gray.100, border gray.200, radius 4, 4px 8px, 35px high, 8px apart */
+#oiaa-look.oiaa[data-look="classic"] .cl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-chip {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 8px !important;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-chip:hover { background: var(--gray-200); }
+#oiaa-look.oiaa[data-look="classic"] :is(.cl-chip[aria-pressed="true"], input:checked + .cl-chip) { background: var(--gray-900); color: var(--gray-100); }
+#oiaa-look.oiaa[data-look="classic"] :is(.cl-chip[aria-pressed="true"], input:checked + .cl-chip):hover { background: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] input:focus-visible + .cl-chip { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-radio { position: relative; display: inline-block; margin: 0; font-size: 14px; line-height: 1.8; }
+#oiaa-look.oiaa[data-look="classic"] .cl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 4px 0 !important;
+  border: 0;
+  background: none;
+  color: var(--gray-600);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.8;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-clear:hover { text-decoration: underline; }
+#oiaa-look.oiaa[data-look="classic"] .cl-fields { display: flex; flex-direction: column; gap: 8px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-zone { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--quiet); }
+#oiaa-look.oiaa[data-look="classic"] .cl-zone .cl-ic { color: var(--gray-500); }
+
+/* the filters could not be loaded; the meetings could not be loaded; not found; not set up */
+#oiaa-look.oiaa[data-look="classic"] .cl-warn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 80px 16px;
+  background: var(--gray-50);
+  color: var(--red-600);
+  text-align: center;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-warn h1 { font-size: 18px !important; font-weight: 700 !important; line-height: 1.33 !important; color: inherit; }
+#oiaa-look.oiaa[data-look="classic"] .cl-warn-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-warn--small { align-items: flex-start; padding: 12px; border-radius: 6px; font-size: 14px; text-align: start; }
+#oiaa-look.oiaa[data-look="classic"] .cl-warn--small .cl-warn-btns { margin-top: 4px; }
+
+/* ---------- the line above the list: "Meetings" and the count ---------- */
+#oiaa-look.oiaa[data-look="classic"] .summary { margin: 0 0 16px; }
+#oiaa-look.oiaa[data-look="classic"] .summary h2 { font-size: 18px !important; font-weight: 700 !important; line-height: 1.33 !important; color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .summary-count { display: inline; margin: 0; margin-inline-start: 8px; font-size: 18px; font-weight: 400; color: var(--quiet); }
+
+/* ---------- a meeting: white, border gray.300, radius 6, the shadow; its parts 20px apart ---------- */
+#oiaa-look.oiaa[data-look="classic"] .cl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-head { display: flex; flex-direction: column; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+#oiaa-look.oiaa[data-look="classic"] :is(.m-name, .mp-name) {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.33 !important;
+  letter-spacing: normal !important;
+  color: var(--gray-800);
+  overflow-wrap: anywhere;
+}
+#oiaa-look.oiaa[data-look="classic"] .m-name a,
+#oiaa-look.oiaa[data-look="classic"] .m-name a:visited { color: inherit; text-decoration: none !important; }
+#oiaa-look.oiaa[data-look="classic"] .m-name a:hover { color: inherit; text-decoration: underline !important; text-underline-offset: auto; }
+#oiaa-look.oiaa[data-look="classic"] .cl-time { font-size: 18px; line-height: 1.33; color: var(--quiet); }
+#oiaa-look.oiaa[data-look="classic"] .cl-zone-line { flex-basis: 100%; font-size: 16px; line-height: 1.6; color: var(--quiet); }
+@media (min-width: 768px) {
+  #oiaa-look.oiaa[data-look="classic"] .cl-card { margin-bottom: 24px; padding: 20px; }
+  #oiaa-look.oiaa[data-look="classic"] :is(.m-name, .mp-name) { line-height: 1.2 !important; }
+  #oiaa-look.oiaa[data-look="classic"] .cl-time { line-height: 1.2; }
+}
+@media (min-width: 992px) {
+  #oiaa-look.oiaa[data-look="classic"] .cl-head { flex-direction: row; gap: 12px; }
+}
+
+/* how to join: one row per way in, 12px apart; the notes beside the button, or under it when they do not fit.
+   The 16px under them and their 1.6 line height are what OIAA's theme gives paragraphs on the old page: that is
+   why they sit 8px above the button's middle. Copied as it is. */
+#oiaa-look.oiaa[data-look="classic"] .cl-join { display: flex; flex-direction: column; gap: 12px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-join-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-jn {
+  min-width: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--quiet);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* the notes: 16px on 1.6, 4px + 16px between paragraphs (36px before the buttons, as on the old page) */
+#oiaa-look.oiaa[data-look="classic"] .notes { display: flex; flex-direction: column; gap: 4px; color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .notes p { margin: 0 0 16px !important; line-height: 1.6; overflow-wrap: anywhere; }
+/* A link inside notes is underlined in the text's colour (the shared rule), blue.600 under the pointer: on the old
+   page it could not be told from the text around it */
+
+/* the group's buttons, and the calendar menu drawn as the old page's */
+#oiaa-look.oiaa[data-look="classic"] .cl-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#oiaa-look.oiaa[data-look="classic"] .calmenu {
+  top: calc(100% + 8px);
+  z-index: 10;
+  min-width: 224px;
+  padding: 8px 0;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+#oiaa-look.oiaa[data-look="classic"] .calmenu-h { margin: 8px 12px 4px !important; padding: 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .calmenu button {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  padding: 6px 12px !important;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gray-800);
+  font-size: 16px;
+  line-height: 1;
+  text-align: start;
+}
+#oiaa-look.oiaa[data-look="classic"] .calmenu button:is(:hover, :focus-visible) { background: var(--gray-100); }
+/* The menu puts focus on its first choice when it opens; after a click that is no reason to shade it */
+#oiaa-look.oiaa[data-look="classic"] .calmenu button:focus:not(:focus-visible, :hover) { background: none; }
+#oiaa-look.oiaa[data-look="classic"] .calmenu-note { max-width: 30ch; margin: 8px 12px 4px !important; padding: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+
+/* the group's meetings, on a meeting's page: ruled above and below from edge to edge of the card; open, gray.50 */
+#oiaa-look.oiaa[data-look="classic"] .cl-group { margin-inline: -12px; border-block: 1px solid var(--gray-300); }
+#oiaa-look.oiaa[data-look="classic"] .cl-group[data-open="true"] { background: var(--gray-50); }
+#oiaa-look.oiaa[data-look="classic"] .cl-group-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px !important;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gray-800);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-group-h:hover { background: var(--gray-50); }
+#oiaa-look.oiaa[data-look="classic"] .cl-group-h:focus-visible { outline-offset: -2px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-group-name { flex: 1; min-width: 0; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+#oiaa-look.oiaa[data-look="classic"] .cl-group[data-open="true"] .cl-group-h > .cl-ic { transform: rotate(180deg); }
+#oiaa-look.oiaa[data-look="classic"] li.cl-group-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px !important;
+  border-top: 1px solid var(--gray-300);
+}
+#oiaa-look.oiaa[data-look="classic"] .cl-group-row a { color: var(--blue-600); overflow-wrap: anywhere; } /* blue.500 on the old page: 3.8 to 1 */
+#oiaa-look.oiaa[data-look="classic"] .cl-group-row a:hover { color: var(--blue-700); }
+#oiaa-look.oiaa[data-look="classic"] .cl-group-row [aria-current] { font-weight: 600; }
+@media (min-width: 768px) {
+  #oiaa-look.oiaa[data-look="classic"] .cl-group { margin-inline: -20px; }
+  #oiaa-look.oiaa[data-look="classic"] .cl-group-h { padding: 8px 20px !important; }
+  #oiaa-look.oiaa[data-look="classic"] li.cl-group-row { padding: 12px 20px !important; }
+}
+@media (min-width: 992px) {
+  #oiaa-look.oiaa[data-look="classic"] li.cl-group-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; }
+}
+
+/* tags: 12px/500, 4px 12px, radius 4, 24px high, 8px after and 4px above and below each */
+#oiaa-look.oiaa[data-look="classic"] .cl-tags { display: block; }
+#oiaa-look.oiaa[data-look="classic"] li.cl-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  max-width: 100%;
+  margin: 4px 0 !important;
+  margin-inline-end: 8px !important;
+  padding: 4px 12px !important;
+  border: 1px solid #f0f4f8;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--quiet);
+}
+#oiaa-look.oiaa[data-look="classic"] li.cl-tag.is-chosen { border-color: var(--gray-200); color: var(--gray-800); }
+
+/* ---------- states ---------- */
+#oiaa-look.oiaa[data-look="classic"] .cl-loading { display: flex; justify-content: center; padding: 24px 0; }
+#oiaa-look.oiaa[data-look="classic"] .cl-spinner {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gray-800);
+  border-bottom-color: transparent;
+  border-inline-start-color: transparent;
+  border-radius: 50%;
+  animation: oiaa-classic-spin 0.45s linear infinite;
+}
+@keyframes oiaa-classic-spin { to { transform: rotate(360deg); } }
+#oiaa-look.oiaa[data-look="classic"] .cl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 240px 16px;
+  border-radius: 6px;
+  background: var(--blue-100);
+  text-align: center;
+}
+
+/* ---------- a meeting's own page ---------- */
+#oiaa-look.oiaa[data-look="classic"] .cl-back { display: flex; width: max-content; max-width: 100%; margin-bottom: 12px; }
+#oiaa-look.oiaa[data-look="classic"][dir="rtl"] .cl-back .cl-ic { transform: scaleX(-1); }
+/* while the meeting loads, the spinner stands alone, as on the old page */
+#oiaa-look.oiaa[data-look="classic"] .wrap:has(> .cl-loading--page) > .cl-back { display: none; }
+#oiaa-look.oiaa[data-look="classic"] .cl-col.cl-card { margin-bottom: 0; }

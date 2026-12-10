@@ -59,6 +59,12 @@ const fr: TranslationStrings = {
   page_load_failed:
     "Une erreur s'est produite lors du chargement de cette page. Veuillez réessayer dans un moment.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "Comment rejoindre",
+  show_more: "Afficher plus",
+  show_less: "Afficher moins",
+  loading_meetings: "Chargement des réunions…",
+
   // Meeting time
   today: "Aujourd'hui",
   tomorrow: "Demain",
@@ -128,6 +134,7 @@ const fr: TranslationStrings = {
   join_by_phone: "Rejoindre par téléphone",
   call_phone: "Appeler le {{phone}}",
   phone_label: "Téléphone :",
+  phone: "Téléphone",
 
   // Meeting types
   types: {

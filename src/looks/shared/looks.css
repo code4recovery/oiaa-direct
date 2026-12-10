@@ -1,0 +1,483 @@
+/*
+ * What every look shares. Each look's colours and its own rules
+ * are in src/looks/<look id>/<look id>.css.
+ *
+ * Every selector starts at #oiaa-look. Inside WordPress, OIAA's theme styles links, buttons, fields, labels and
+ * headings with element selectors, and wordpress-overrides.css reaches in with #oiaa-meetings-root selectors,
+ * some with !important (headings, link underlines, the padding of buttons with an icon, select colours).
+ * An id plus a class outranks both; !important is used only against their !important: that includes the
+ * margins of every p and heading (wordpress-overrides.css sets them to 0 with !important) and, below 468px,
+ * of every <header> (the theme does the same).
+ */
+
+/* ---------- the area ---------- */
+#oiaa-look {
+  background: var(--page);
+  color: var(--text);
+  font-family: "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+  color-scheme: light;
+  min-height: 60vh;
+}
+#oiaa-look[data-mode="dark"] { color-scheme: dark; }
+#oiaa-look *, #oiaa-look *::before, #oiaa-look *::after { box-sizing: border-box; }
+#oiaa-look :is(h1, h2, h3, p, ul, li, dl, dt, dd) { margin: 0; padding: 0; }
+#oiaa-look :is(p, ul, li, dl) { line-height: inherit; font-size: inherit; }
+#oiaa-look ul { list-style: none; }
+/* font-weight: the plugin's index.css sets every link to 500; a name takes its heading's weight, a link in notes its text's */
+#oiaa-look.oiaa a { color: var(--link); font-weight: inherit; text-decoration: underline !important; text-underline-offset: 2px; }
+#oiaa-look.oiaa a:hover { color: var(--linkHover); }
+#oiaa-look .wrap { max-width: 1264px; margin: 0 auto; padding: 16px 32px 64px; }
+#oiaa-look .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+#oiaa-look .ic { flex: none; }
+#oiaa-look [hidden] { display: none !important; }
+#oiaa-look :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+#oiaa-look .jn { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+/* Chakra's reset gives every element overflow-wrap: break-word, which does not count when a box works out its
+   smallest width: a long address inside join details or notes then held its box wider than a 320px phone. */
+#oiaa-look :is(.jn, .notes, .m-name, .mp-name, .g-name) * { overflow-wrap: inherit; }
+
+/* ---------- buttons ---------- */
+#oiaa-look.oiaa .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-ctl);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none !important;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+#oiaa-look.oiaa .btn-primary, #oiaa-look.oiaa .btn-primary:visited { background: var(--primary); color: var(--onPrimary); }
+#oiaa-look.oiaa .btn-primary:hover { background: var(--primaryHover); color: var(--onPrimary); }
+#oiaa-look.oiaa .btn-primary:active { background: var(--primaryActive); }
+#oiaa-look.oiaa .btn-outline, #oiaa-look.oiaa .btn-outline:visited { background: transparent; color: var(--text); border-color: var(--borderStrong); }
+#oiaa-look.oiaa .btn-outline:hover { background: var(--hover); color: var(--text); }
+#oiaa-look.oiaa .btn-outline:active { background: var(--surface2); }
+#oiaa-look.oiaa .btn-quiet, #oiaa-look.oiaa .btn-quiet:visited { background: var(--surface2); color: var(--text); min-height: 36px; font-size: 14px; }
+#oiaa-look.oiaa .btn-quiet:hover { background: var(--border); color: var(--text); }
+#oiaa-look.oiaa .btn-text, #oiaa-look.oiaa .btn-text:visited {
+  background: transparent;
+  color: var(--link);
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+  border-radius: 4px;
+}
+#oiaa-look.oiaa .btn-text:hover { color: var(--linkHover); text-decoration: underline !important; text-underline-offset: 3px; }
+#oiaa-look .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--selBg);
+  color: var(--selText);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- fields ---------- */
+#oiaa-look.oiaa .inp {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0 !important;
+  padding: 0 12px;
+  border: 1px solid var(--borderStrong);
+  border-radius: var(--r-ctl);
+  background: var(--inputBg) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color 0.12s;
+}
+#oiaa-look.oiaa .inp::placeholder { color: var(--text3) !important; opacity: 1; }
+#oiaa-look.oiaa .inp:hover { border-color: var(--text2); }
+#oiaa-look.oiaa .inp:focus { border-color: var(--borderStrong); box-shadow: none; background: var(--inputBg) !important; }
+#oiaa-look.oiaa .inp:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#oiaa-look.oiaa .inp[aria-invalid="true"] { border-color: var(--warnBorder); }
+#oiaa-look.oiaa .inp option { background: var(--inputBg) !important; color: var(--text) !important; }
+#oiaa-look.oiaa input.inp::-webkit-search-cancel-button { cursor: pointer; }
+#oiaa-look .f-search { position: relative; }
+#oiaa-look.oiaa .f-search .inp { padding-inline: 40px 12px; }
+#oiaa-look .f-search-ic { position: absolute; inset-inline-start: 13px; top: 14px; color: var(--text2); display: flex; pointer-events: none; }
+#oiaa-look .f-hint { margin-top: 6px !important; font-size: 14px; color: var(--text2); }
+#oiaa-look .selwrap { position: relative; display: block; }
+#oiaa-look.oiaa .selwrap select { appearance: none; -webkit-appearance: none; padding-inline: 12px 32px; cursor: pointer; }
+#oiaa-look .selwrap .ic { position: absolute; inset-inline-end: 12px; top: 16px; color: var(--text2); pointer-events: none; }
+#oiaa-look.oiaa .f-field { display: block; margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+#oiaa-look .f-field-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text); }
+#oiaa-look .f-toggle { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14px; font-weight: 600; color: var(--text3); }
+#oiaa-look .f-toggle .on { color: var(--text); }
+#oiaa-look.oiaa .sw {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 999px;
+  background: var(--selBg);
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look .sw-knob {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--selText);
+  transition: inset-inline-start 0.12s;
+}
+#oiaa-look .sw[aria-checked="true"] .sw-knob { inset-inline-start: 23px; }
+#oiaa-look.oiaa .sw:focus-visible { border-radius: 999px; }
+#oiaa-look.oiaa .f-title { font-size: 18px !important; font-weight: 700 !important; line-height: 1.5 !important; color: var(--text); }
+#oiaa-look.oiaa .f-group-title { margin-bottom: 8px !important; font-size: 14px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--text); }
+#oiaa-look .fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+#oiaa-look.oiaa .fchip {
+  min-height: 32px;
+  margin: 0;
+  border: 1px solid var(--borderStrong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa .fchip:hover { background: var(--hover); }
+#oiaa-look.oiaa .fchip[aria-pressed="true"] { background: var(--selBg); border-color: var(--selBg); color: var(--selText); font-weight: 600; }
+#oiaa-look.oiaa .fchip:focus-visible { border-radius: 999px; }
+#oiaa-look .f-clear { align-self: flex-start; }
+
+/* filters at the side (Full cards, Join panel) */
+#oiaa-look .layout--side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+#oiaa-look .side {
+  position: sticky;
+  top: calc(var(--wp-admin--admin-bar--height, 0px) + 76px);
+  max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 96px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 2px 4px 16px 2px;
+}
+/* filters in a bar on top (Reading) */
+#oiaa-look .fbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 8px; }
+#oiaa-look .fbar .f-search { flex: 1 1 260px; }
+#oiaa-look .fbar .f-field { flex: 0 0 190px; }
+#oiaa-look .fbar .f-toggle { height: 44px; }
+#oiaa-look.oiaa .fbar .btn { min-height: 44px; }
+#oiaa-look .fbar .f-clear { align-self: flex-end; }
+#oiaa-look .fpanel {
+  display: grid;
+  grid-template-columns: 130px 1.5fr 1.25fr 1.45fr 1fr;
+  gap: 24px;
+  margin: 8px 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+#oiaa-look .fpanel .warn { grid-column: 1 / -1; }
+/* filters on a phone (every look) */
+#oiaa-look .fphone { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+#oiaa-look.oiaa .fphone .f-more { justify-content: flex-start; min-height: 44px; }
+#oiaa-look .fphone .f-more .f-chev { margin-inline-start: auto; }
+#oiaa-look .fphone-panel { display: flex; flex-direction: column; gap: 12px; }
+#oiaa-look .fphone-panel .f-toggle { padding: 6px 0; }
+#oiaa-look .fsec { border: 1px solid var(--border); border-radius: var(--r-box); background: var(--surface); }
+#oiaa-look.oiaa .fsec-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--r-box);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look .fsec-h > span { display: inline-flex; align-items: center; gap: 8px; }
+#oiaa-look [aria-expanded="true"] > .f-chev { transform: rotate(180deg); }
+#oiaa-look .fsec-b { display: flex; flex-direction: column; gap: 12px; padding: 4px 14px 14px; }
+
+/* ---------- the count line ---------- */
+#oiaa-look .summary { margin: 0 0 16px; }
+#oiaa-look.oiaa .summary h2 { font-size: 24px !important; line-height: 1.25 !important; font-weight: 700 !important; color: var(--text); }
+#oiaa-look .summary-count { font-size: 15px; font-weight: 400; color: var(--text2); margin-inline-start: 6px; }
+#oiaa-look .layout--top .summary { margin-top: 20px; }
+
+/* ---------- parts of a meeting ---------- */
+#oiaa-look.oiaa .m-name { font-size: 20px !important; line-height: 1.3 !important; font-weight: 700 !important; letter-spacing: normal !important; overflow-wrap: anywhere; }
+#oiaa-look.oiaa .m-name a, #oiaa-look.oiaa .m-name a:visited { color: var(--name); text-decoration: none !important; }
+#oiaa-look.oiaa .m-name a:hover { color: var(--name); text-decoration: underline !important; text-underline-offset: 3px; }
+#oiaa-look .t-orig { font-size: 14px; color: var(--text2); }
+#oiaa-look .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+#oiaa-look .tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border: 1px solid var(--chipBorder);
+  border-radius: var(--r-chip);
+  background: var(--chipBg);
+  color: var(--chipText);
+  font-size: 13px;
+  line-height: 1.3;
+}
+#oiaa-look .tag-open { background: var(--openBg); border-color: var(--openBg); color: var(--openText); font-weight: 700; }
+#oiaa-look .tag-closed { background: var(--closedBg); border-color: var(--closedBg); color: var(--closedText); font-weight: 700; }
+#oiaa-look .notes { display: flex; flex-direction: column; gap: 10px; color: var(--text); overflow-wrap: anywhere; }
+#oiaa-look .notes.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  line-clamp: var(--lines);
+  overflow: hidden;
+  font-size: 15px;
+  color: var(--text2);
+}
+#oiaa-look .notes.is-clamped p { display: inline; }
+#oiaa-look .notes.is-clamped p::after { content: " "; }
+#oiaa-look .notes-c[data-open="true"] .notes { display: flex; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; color: var(--text); }
+#oiaa-look .notes-c[data-open="true"] .notes p { display: block; }
+#oiaa-look .notes-c[data-open="true"] .notes p::after { content: none; }
+#oiaa-look .notes-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-top: 4px; }
+#oiaa-look.oiaa .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa .more:hover { color: var(--linkHover); text-decoration: underline; text-underline-offset: 3px; }
+#oiaa-look .acts { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+#oiaa-look.oiaa .acts .btn-text { margin-inline-end: 10px; }
+#oiaa-look .calwrap { position: relative; display: inline-flex; }
+#oiaa-look .calmenu {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: 240px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--borderStrong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+#oiaa-look .calwrap--end .calmenu { inset-inline-start: auto; inset-inline-end: 0; }
+#oiaa-look .calmenu-h { padding: 8px 12px 2px; font-size: 13px; font-weight: 700; color: var(--text2); }
+#oiaa-look .calmenu-note { padding: 8px 12px 4px; font-size: 13px; color: var(--text2); }
+#oiaa-look.oiaa .calmenu button {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+}
+#oiaa-look.oiaa .calmenu button:hover, #oiaa-look.oiaa .calmenu button:focus { background: var(--hover); }
+#oiaa-look.oiaa .calmenu button:focus-visible { outline-offset: -2px; }
+#oiaa-look [aria-expanded="true"] > .cal-chev { transform: rotate(180deg); }
+
+/* ---------- how to join ---------- */
+#oiaa-look .join { display: flex; flex-direction: column; gap: 10px; }
+#oiaa-look .join-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+#oiaa-look .jn {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--joinText);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: normal;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#oiaa-look .join--box { padding: 14px 16px; background: var(--joinBg); border: 1px solid var(--joinBorder); border-radius: var(--r-box); }
+#oiaa-look .join--stack .join-row { flex-direction: column; align-items: stretch; gap: 8px; }
+#oiaa-look .join--stack .jn {
+  flex: none;
+  padding: 8px 10px;
+  background: var(--joinBg);
+  border: 1px solid var(--joinBorder);
+  border-radius: var(--r-box);
+  font-size: 13px;
+}
+#oiaa-look .join-cap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; }
+
+/* ---------- states ---------- */
+#oiaa-look .warn { padding: 16px 18px; background: var(--warnBg); color: var(--warnText); border: 1px solid var(--warnBorder); border-radius: var(--r-box); }
+#oiaa-look.oiaa .warn .btn, #oiaa-look.oiaa .warn .btn:visited { margin-top: 12px; color: var(--warnText); border-color: var(--warnText); background: transparent; }
+#oiaa-look.oiaa .warn .btn:hover { background: transparent; color: var(--warnText); text-decoration: underline !important; }
+#oiaa-look.oiaa .warn .btn[disabled] { cursor: progress; opacity: 0.75; }
+#oiaa-look .warn-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+#oiaa-look .empty { padding: 56px 16px; text-align: center; color: var(--text2); }
+#oiaa-look.oiaa .empty h1 { margin-bottom: 8px !important; font-size: 26px !important; font-weight: 700 !important; line-height: 1.25 !important; color: var(--text); }
+#oiaa-look.oiaa .empty .btn { margin-top: 20px; }
+#oiaa-look .sk { display: block; max-width: 100%; border-radius: 4px; background: var(--skeleton); }
+#oiaa-look .is-sk { display: flex; flex-direction: column; gap: 12px; }
+#oiaa-look .summary-sk { display: inline-block; vertical-align: middle; width: 180px; height: 14px; margin-inline-start: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  #oiaa-look .sk { animation: oiaa-look-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes oiaa-look-pulse { 50% { opacity: 0.55; } }
+
+/* ---------- a meeting's own page, shared ---------- */
+#oiaa-look.oiaa .back, #oiaa-look.oiaa .back:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none !important;
+}
+#oiaa-look.oiaa .back:hover { color: var(--linkHover); text-decoration: underline !important; text-underline-offset: 3px; }
+#oiaa-look[dir="rtl"] .back .ic { transform: scaleX(-1); }
+#oiaa-look.oiaa .mp-name { font-size: 30px !important; line-height: 1.2 !important; font-weight: 700 !important; letter-spacing: normal !important; color: var(--name); overflow-wrap: anywhere; }
+#oiaa-look .mp-times { display: flex; flex-direction: column; gap: 2px; }
+#oiaa-look .mp-t1 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px; color: var(--text); }
+#oiaa-look .mp-t1 .ic { color: var(--text2); }
+#oiaa-look .mp-yours { font-size: 14px; color: var(--text2); }
+#oiaa-look .mp-t2 { font-size: 15px; color: var(--text2); padding-inline-start: 24px; }
+#oiaa-look .mp-head { display: flex; flex-direction: column; gap: 14px; }
+#oiaa-look .mp-sec { display: flex; flex-direction: column; gap: 10px; }
+#oiaa-look.oiaa .mp-sec h2, #oiaa-look.oiaa .mp-aside > h2 { font-size: 18px !important; line-height: 1.3 !important; font-weight: 700 !important; color: var(--text); }
+#oiaa-look .mp-sec + .mp-sec { margin-top: 24px; }
+#oiaa-look .facts { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+#oiaa-look.oiaa .fact dt { margin: 0 0 6px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--text2); }
+#oiaa-look .fact dd { margin: 0; }
+#oiaa-look .g-list { display: flex; flex-direction: column; }
+#oiaa-look .g-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+#oiaa-look .g-row:first-child { border-top: 0; }
+#oiaa-look .g-when { font-size: 15px; color: var(--text); }
+#oiaa-look.oiaa .g-name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+#oiaa-look.oiaa .g-row.is-this .g-name { color: var(--text); text-decoration: none !important; }
+#oiaa-look .mp-card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); }
+#oiaa-look .mp-loading { display: flex; flex-direction: column; gap: 14px; }
+#oiaa-look .mp-loading .mp-body { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+/* ---------- the padding of buttons ----------
+   wordpress-overrides.css gives every button that holds an icon 12px at each side, with !important. */
+#oiaa-look.oiaa button.btn { padding: 0 16px !important; }
+#oiaa-look.oiaa button.btn.btn-quiet, #oiaa-look.oiaa a.btn.btn-quiet { padding: 0 14px !important; }
+#oiaa-look.oiaa button.btn.btn-text, #oiaa-look.oiaa a.btn.btn-text { padding: 0 2px !important; }
+#oiaa-look.oiaa a.btn { padding: 0 16px; }
+#oiaa-look.oiaa button.more { padding: 0 2px !important; }
+#oiaa-look.oiaa button.fsec-h { padding: 0 14px !important; }
+#oiaa-look.oiaa button.fchip { padding: 0 12px !important; }
+#oiaa-look.oiaa .calmenu button { padding: 0 12px !important; }
+
+/* ---------- list items ----------
+   wordpress-overrides.css sets padding: 0 !important on every li in the plugin. */
+#oiaa-look.oiaa li.tag { padding: 2px 10px !important; }
+#oiaa-look.oiaa li.g-row { padding: 10px 0 !important; }
+
+/* ================= between phone and computer (768 to 1023) ================= */
+@media (max-width: 1023px) {
+  #oiaa-look .layout--side { grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; }
+  #oiaa-look .fpanel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ================= phone (below 768) ================= */
+@media (max-width: 767px) {
+  #oiaa-look .wrap { padding: 12px 16px 48px; }
+  #oiaa-look.oiaa .btn { min-height: 44px; }
+  #oiaa-look.oiaa .btn-text { min-height: 44px; }
+  #oiaa-look.oiaa button.btn.btn-quiet, #oiaa-look.oiaa a.btn.btn-quiet { padding: 0 12px !important; }
+  #oiaa-look.oiaa .more { min-height: 44px; }
+  #oiaa-look.oiaa .fphone .fchip { min-height: 40px; }
+  #oiaa-look.oiaa .fphone button.fchip { padding: 0 14px !important; }
+  #oiaa-look.oiaa .summary h2 { font-size: 22px !important; }
+  #oiaa-look .summary-count { display: block; margin: 2px 0 0; font-size: 14px; }
+  #oiaa-look .join-row { flex-direction: column; align-items: stretch; }
+  /* A long label (Russian "Join by Phone", a long service's name) wraps inside its button on a narrow phone */
+  #oiaa-look.oiaa .join-row .btn { width: 100%; white-space: normal; padding-block: 8px; }
+  #oiaa-look .jn { flex: none; font-size: 15px; }
+  #oiaa-look.oiaa .mp-name { font-size: 24px !important; }
+  #oiaa-look .mp-t1 { font-size: 17px; }
+  #oiaa-look .mp-card { padding: 16px; }
+  #oiaa-look .g-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #oiaa-look.oiaa li.g-row { padding: 12px 0 !important; }
+  #oiaa-look .calmenu { min-width: 0; width: min(280px, 80vw); }
+}

@@ -60,6 +60,12 @@ const es: TranslationStrings = {
   page_load_failed:
     "Algo salió mal al cargar esta página. Por favor intente de nuevo en un momento.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "Cómo unirse",
+  show_more: "Mostrar más",
+  show_less: "Mostrar menos",
+  loading_meetings: "Cargando reuniones…",
+
   // Meeting time
   today: "Hoy",
   tomorrow: "Mañana",
@@ -129,6 +135,7 @@ const es: TranslationStrings = {
   join_by_phone: "Unirse por teléfono",
   call_phone: "Llamar al {{phone}}",
   phone_label: "Teléfono:",
+  phone: "Teléfono",
 
   // Meeting types
   types: {

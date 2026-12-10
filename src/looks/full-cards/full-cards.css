@@ -1,0 +1,116 @@
+/* Full cards: its colours for light and dark, and its own rules. */
+
+#oiaa-look[data-look="full-cards"] {
+  --r-card: 10px;
+  --r-ctl: 6px;
+  --r-box: 6px;
+  --r-chip: 999px;
+  --page: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface2: #F3F6FB;
+  --hover: #F3F6FB;
+  --border: #D5DBE7;
+  --borderStrong: #7E8AA0;
+  --text: #1A2233;
+  --text2: #4A5568;
+  --text3: #5F6B7E;
+  --name: #01195D;
+  --link: #2661A7;
+  --linkHover: #01195D;
+  --primary: #01195D;
+  --onPrimary: #FFFFFF;
+  --primaryHover: #0A2A80;
+  --primaryActive: #000F3D;
+  --focus: #2661A7;
+  --accent: #5DE1E5;
+  --time: #1A2233;
+  --chipBg: #FFFFFF;
+  --chipText: #3D4759;
+  --chipBorder: #C5CCD9;
+  --openBg: #DDF4F6;
+  --openText: #0B4F57;
+  --closedBg: #E9E7F6;
+  --closedText: #3A2F7A;
+  --joinBg: #F3F6FB;
+  --joinText: #1A2233;
+  --joinBorder: #D5DBE7;
+  --selBg: #01195D;
+  --selText: #FFFFFF;
+  --inputBg: #FFFFFF;
+  --warnBg: #FFF4E5;
+  --warnText: #6B3600;
+  --warnBorder: #B26A00;
+  --skeleton: #E6EAF2;
+}
+
+#oiaa-look[data-look="full-cards"][data-mode="dark"] {
+  --page: #0B1020;
+  --surface: #131A2E;
+  --surface2: #1A2340;
+  --hover: #1A2340;
+  --border: #2A3555;
+  --borderStrong: #6F7BA3;
+  --text: #EEF1F8;
+  --text2: #B6BFD3;
+  --text3: #98A3BC;
+  --name: #FFFFFF;
+  --link: #9CC2FF;
+  --linkHover: #C5DBFF;
+  --primary: #5DE1E5;
+  --onPrimary: #01195D;
+  --primaryHover: #8AEBEE;
+  --primaryActive: #3FC9CE;
+  --focus: #5DE1E5;
+  --accent: #5DE1E5;
+  --time: #EEF1F8;
+  --chipBg: #131A2E;
+  --chipText: #C9D1E3;
+  --chipBorder: #45517A;
+  --openBg: #0E3A40;
+  --openText: #9DEBEF;
+  --closedBg: #2A2456;
+  --closedText: #CFC8FF;
+  --joinBg: #1A2340;
+  --joinText: #EEF1F8;
+  --joinBorder: #2F3B63;
+  --selBg: #5DE1E5;
+  --selText: #01195D;
+  --inputBg: #0F162A;
+  --warnBg: #3A2708;
+  --warnText: #FFD9A0;
+  --warnBorder: #8A5A14;
+  --skeleton: #1E2743;
+}
+
+#oiaa-look[data-look="full-cards"] .list { display: flex; flex-direction: column; gap: 20px; }
+#oiaa-look .m-full-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--r-card);
+}
+#oiaa-look.oiaa .m-full-cards .m-name { font-size: 22px !important; }
+#oiaa-look .m-full-cards .m-time { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: -8px !important; font-size: 16px; color: var(--time); }
+#oiaa-look .m-full-cards .m-time .ic { color: var(--text2); }
+#oiaa-look .m-full-cards .m-time .t-orig::before { content: "·"; margin-inline-end: 8px; }
+#oiaa-look[data-look="full-cards"] .mp-full-cards { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+#oiaa-look[data-look="full-cards"] .mp-main { display: flex; flex-direction: column; gap: 20px; }
+#oiaa-look[data-look="full-cards"] .mp-head.mp-card { border-top: 3px solid var(--accent); }
+#oiaa-look[data-look="full-cards"] .mp-aside { display: flex; flex-direction: column; gap: 16px; }
+
+@media (max-width: 1023px) {
+  #oiaa-look[data-look="full-cards"] .mp-full-cards { grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; }
+}
+
+@media (max-width: 767px) {
+  #oiaa-look .m-full-cards { padding: 16px; gap: 12px; }
+  #oiaa-look.oiaa .m-full-cards .m-name { font-size: 20px !important; }
+  #oiaa-look .m-full-cards .m-time .t-orig { flex-basis: 100%; }
+  #oiaa-look .m-full-cards .m-time .t-orig::before { content: none; }
+  #oiaa-look[data-look="full-cards"] .mp-full-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #oiaa-look[data-look="full-cards"] .mp-main { gap: 16px; }
+}
