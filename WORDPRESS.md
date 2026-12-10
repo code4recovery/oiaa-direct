@@ -36,7 +36,8 @@ Go to **Settings → OIAA Meetings** in the WordPress admin.
 | Setting | Default | Description |
 |---------|---------|-------------|
 | Central Query API URL | none (required) | API endpoint the app fetches meeting data from. Until it is set, the page shows a "not set up yet" message and makes no request |
-| Color Mode | `system` | `light`, `dark`, or `system` (users can still toggle in the app UI) |
+| Color Mode | `system` | `light`, `dark`, or `system` (follows the visitor's browser/OS) |
+| Look | `classic` | `classic`, `full-cards`, `join-panel` or `reading` (Classic, Full cards, Join panel, Reading). Classic matches the meeting page OIAA used before and is always light; the other three looks follow Color Mode |
 | Asset Version | `latest` | Which release to load from the CDN (see below) |
 | Use Local Assets | off | Load JS/CSS from the plugin directory instead of the CDN |
 | GitHub Owner | `code4recovery` | GitHub org/user for the CDN URL |

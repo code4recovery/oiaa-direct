@@ -34,6 +34,10 @@ npm run dev
 VITE_CQ_URL="https://central-query.apps.code4recovery.org/api/v1/meetings"
 ```
 
+### Optional: Look
+
+`VITE_LOOK` picks the look of the list and meeting pages for `npm run dev`: `classic` (the default), `full-cards`, `join-panel` or `reading`. Set it in `.env.local`. In WordPress the plugin's "Look" setting picks it.
+
 ### Optional: Sentry Error Tracking
 
 Set `VITE_SENTRY_DSN` to enable error reporting. The app builds and runs without it. Sentry only activates in production builds, not during `npm run dev`.

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react"
 
 import type { FilterControls } from "@/components/filters/useFilterControls"
+import type { LookId } from "@/looks/looks"
 import type {
   Meeting,
   RelatedGroupInfo,
@@ -50,7 +51,7 @@ export interface LookStates {
 
 interface LookParts {
   /** The value of the WordPress setting "Look" that picks it, and the page's data-look */
-  id: string
+  id: LookId
   /** Light whatever "Color Mode" and the visitor's device say, and the page around the plugin too */
   alwaysLight?: boolean
   /** The meetings of the list */

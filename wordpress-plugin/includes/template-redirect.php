@@ -21,6 +21,7 @@ function oiaa_meetings_template_redirect() {
 
     $api_url = get_option('oiaa_api_url', '');
     $color_mode = get_option('oiaa_color_mode', 'system');
+    $look = oiaa_meetings_sanitize_look(get_option('oiaa_look', OIAA_MEETINGS_DEFAULT_LOOK));
     $base_path = oiaa_meetings_get_base_url_resolution();
 
     oiaa_meetings_render_header();
@@ -32,6 +33,7 @@ function oiaa_meetings_template_redirect() {
         window.OIAA_CONFIG = {
             apiUrl: <?php echo wp_json_encode(esc_url_raw($api_url)); ?>,
             colorMode: <?php echo wp_json_encode($color_mode); ?>,
+            look: <?php echo wp_json_encode($look); ?>,
             basePath: <?php echo wp_json_encode($base_path); ?>,
             language: <?php echo wp_json_encode(oiaa_meetings_detect_language()); ?>
         };

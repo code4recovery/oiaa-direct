@@ -59,7 +59,16 @@ central-query API → getData.ts (createFetcher<T>) → Route clientLoaders → 
 
 **Time Handling**: Luxon for all timezone/datetime operations. Meetings stored in UTC.
 
-**UI**: Chakra UI v3 with responsive breakpoints (base=mobile, md=desktop).
+**UI**: Chakra UI v3 provides the theme (light/dark via next-themes). The meeting list and the meeting page are drawn by a "look" in plain CSS (see Looks below).
+
+### Looks
+
+The list page and the meeting page are drawn in one of four looks: `classic` (default, always light), `full-cards`, `join-panel`, `reading`.
+
+- The WordPress setting "Look" (option `oiaa_look`) picks it; it reaches the app as `window.OIAA_CONFIG.look`. Outside WordPress use `VITE_LOOK` (for example in `.env.local`). Never the URL: every query parameter of the list page is sent to the API as a filter.
+- `src/looks/looks.ts` maps the value to a look; a missing or unknown value is `classic`.
+- Each look lives in `src/looks/<id>/` (components + one stylesheet whose rules reach only that look: `#oiaa-look[data-look="<id>"]` or the look's own class names). Shared parts, the list page and the default loading/empty/error states are in `src/looks/shared/`.
+- A look is a `LookDefinition` (`src/looks/shared/types.ts`): `List`, `ListLoading`, `MeetingPage`, where its filters sit, and optionally its own states.
 
 ### WordPress Integration
 

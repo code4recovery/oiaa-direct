@@ -38,6 +38,12 @@ function oiaa_meetings_settings_init() {
         'default' => 'system'
     ));
 
+    register_setting('oiaa_meetings', 'oiaa_look', array(
+        'type' => 'string',
+        'sanitize_callback' => 'oiaa_meetings_sanitize_look',
+        'default' => OIAA_MEETINGS_DEFAULT_LOOK
+    ));
+
     register_setting('oiaa_meetings', 'oiaa_base_path', array(
         'type' => 'string',
         'sanitize_callback' => 'oiaa_meetings_sanitize_base_path',
@@ -94,6 +100,14 @@ function oiaa_meetings_settings_init() {
         'oiaa_color_mode',
         __('Color Mode', 'oiaa-meetings'),
         'oiaa_meetings_color_mode_render',
+        'oiaa_meetings',
+        'oiaa_meetings_appearance_section'
+    );
+
+    add_settings_field(
+        'oiaa_look',
+        __('Look', 'oiaa-meetings'),
+        'oiaa_meetings_look_render',
         'oiaa_meetings',
         'oiaa_meetings_appearance_section'
     );
@@ -203,6 +217,26 @@ function oiaa_meetings_sanitize_color_mode($input) {
 }
 
 /**
+ * The looks of the meeting page, in the order of the setting: value => name.
+ * The values are the ones the app knows (src/looks/looks.ts).
+ */
+function oiaa_meetings_looks() {
+    return array(
+        'classic' => __('Classic', 'oiaa-meetings'),
+        'full-cards' => __('Full cards', 'oiaa-meetings'),
+        'join-panel' => __('Join panel', 'oiaa-meetings'),
+        'reading' => __('Reading', 'oiaa-meetings'),
+    );
+}
+
+/**
+ * Sanitize look input: one of the looks, otherwise the default.
+ */
+function oiaa_meetings_sanitize_look($input) {
+    return is_string($input) && array_key_exists($input, oiaa_meetings_looks()) ? $input : OIAA_MEETINGS_DEFAULT_LOOK;
+}
+
+/**
  * Sanitize base path input.
  */
 function oiaa_meetings_sanitize_base_path($input) {
@@ -241,7 +275,26 @@ function oiaa_meetings_color_mode_render() {
         </option>
     </select>
     <p class="description">
-        <?php _e('Choose the color theme for the meetings application. "System" will automatically match the user\'s browser/OS preference. Users can still toggle between light and dark mode using the theme switcher button.', 'oiaa-meetings'); ?>
+        <?php _e('Choose the color theme for the meetings application. "System" will automatically match the user\'s browser/OS preference.', 'oiaa-meetings'); ?>
+    </p>
+    <?php
+}
+
+/**
+ * Render look select field
+ */
+function oiaa_meetings_look_render() {
+    $value = oiaa_meetings_sanitize_look(get_option('oiaa_look', OIAA_MEETINGS_DEFAULT_LOOK));
+    ?>
+    <select name="oiaa_look" id="oiaa_look">
+        <?php foreach (oiaa_meetings_looks() as $look => $label) : ?>
+            <option value="<?php echo esc_attr($look); ?>" <?php selected($value, $look); ?>>
+                <?php echo esc_html($label); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <p class="description">
+        <?php _e('"Classic" matches the meeting page OIAA used before and is always light; the other three looks follow "Color Mode".', 'oiaa-meetings'); ?>
     </p>
     <?php
 }

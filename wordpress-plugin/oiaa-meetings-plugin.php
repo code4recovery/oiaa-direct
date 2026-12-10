@@ -22,6 +22,7 @@ define('OIAA_MEETINGS_VERSION', '1.3.1');
 define('OIAA_MEETINGS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('OIAA_MEETINGS_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('OIAA_MEETINGS_DEFAULT_BASE_PATH', '/meetings');
+define('OIAA_MEETINGS_DEFAULT_LOOK', 'classic');
 define('OIAA_MEETINGS_CREATED_PAGE_ID_OPTION', 'oiaa_created_page_id');
 define('OIAA_MEETINGS_CREATED_PAGE_META_KEY', '_oiaa_created_by_plugin');
 
@@ -118,6 +119,7 @@ function oiaa_meetings_uninstall() {
     delete_option('oiaa_github_repo');
     delete_option('oiaa_base_path');
     delete_option('oiaa_color_mode');
+    delete_option('oiaa_look');
     delete_option(OIAA_MEETINGS_CREATED_PAGE_ID_OPTION);
 }
 register_uninstall_hook(__FILE__, 'oiaa_meetings_uninstall');
