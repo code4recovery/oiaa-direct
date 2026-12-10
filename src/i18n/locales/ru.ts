@@ -58,6 +58,12 @@ const ru: TranslationStrings = {
   page_load_failed:
     "При загрузке страницы произошла ошибка. Пожалуйста, повторите попытку через момент.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "Как подключиться",
+  show_more: "Показать больше",
+  show_less: "Свернуть",
+  loading_meetings: "Загрузка встреч…",
+
   // Meeting time
   today: "Сегодня",
   tomorrow: "Завтра",

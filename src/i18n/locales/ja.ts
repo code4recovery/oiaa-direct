@@ -56,6 +56,12 @@ const ja: TranslationStrings = {
   page_not_found_text: "このアドレスにはページがありません。一覧からミーティングを探してください。",
   page_load_failed: "ページの読み込み中にエラーが発生しました。しばらくしてから再度お試しください。",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "参加方法",
+  show_more: "もっと見る",
+  show_less: "閉じる",
+  loading_meetings: "ミーティングを読み込み中…",
+
   // Meeting time
   today: "今日",
   tomorrow: "明日",

@@ -1,5 +1,10 @@
-import { DateTime } from "luxon"
 import { useTranslation } from "react-i18next"
+
+import {
+  DAY_KEYS,
+  hourlyOptions,
+  TIME_FRAME_KEYS,
+} from "@/utils/filter-utils"
 
 import {
   Box,
@@ -17,24 +22,6 @@ export interface TimeFilterProps {
   variant: TimeFilterVariant
   showLabels?: boolean
 }
-
-const DAY_KEYS = [
-  { value: "monday", key: "monday" },
-  { value: "tuesday", key: "tuesday" },
-  { value: "wednesday", key: "wednesday" },
-  { value: "thursday", key: "thursday" },
-  { value: "friday", key: "friday" },
-  { value: "saturday", key: "saturday" },
-  { value: "sunday", key: "sunday" },
-] as const
-
-const TIME_FRAME_KEYS = [
-  { value: "morning", key: "morning" },
-  { value: "midday", key: "midday" },
-  { value: "afternoon", key: "afternoon" },
-  { value: "evening", key: "evening" },
-  { value: "night", key: "night" },
-] as const
 
 // Styled select with Chakra-compatible theming
 const selectStyles = {
@@ -97,16 +84,11 @@ const SelectField = ({
           {includeHourlyOptions && (
             <>
               <option disabled>──────────</option>
-              {Array.from({ length: 24 }).map((_, hour) => {
-                const dt = DateTime.fromObject({ hour, minute: 0 })
-                const optionLabel = dt.toLocaleString(DateTime.TIME_SIMPLE)
-                const optionValue = dt.toFormat("HH:mm")
-                return (
-                  <option value={optionValue} key={optionValue}>
-                    {optionLabel}
-                  </option>
-                )
-              })}
+              {hourlyOptions().map(({ value: optionValue, label: optionLabel }) => (
+                <option value={optionValue} key={optionValue}>
+                  {optionLabel}
+                </option>
+              ))}
             </>
           )}
         </select>

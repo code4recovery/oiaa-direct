@@ -1,9 +1,4 @@
 import {
-  useCallback,
-  useState,
-} from "react"
-
-import {
   FaChevronDown,
   FaChevronUp,
   FaFilter,
@@ -12,16 +7,6 @@ import {
 import { useTranslation } from "react-i18next"
 import type { SetURLSearchParams } from "react-router"
 
-import { useFacets } from "@/hooks/useFacets"
-import {
-  getCurrentDay,
-  getCurrentTimeFrame,
-  isScheduledMode,
-  updateQueryParams,
-  updateScheduledParam,
-  updateTimeParams,
-} from "@/utils/filter-utils"
-import { toggleArrayElement } from "@/utils/meetings-utils"
 import {
   Badge,
   Box,
@@ -36,6 +21,7 @@ import {
 import { renderFilterGroups } from "./filterGroup"
 import { ScheduledFilter } from "./ScheduledFilter"
 import { SearchFilter } from "./SearchFilter"
+import { useFilterControls } from "./useFilterControls"
 
 interface FilterProps {
   filterParams: URLSearchParams
@@ -88,22 +74,21 @@ export function Filter({
   const isMobile = variant === "mobile"
 
   const {
-    scheduledFacets,
-    unscheduledFacets,
-    error: facetsError,
-    retry: retryFacets,
-  } = useFacets()
-  const defaultDay = getCurrentDay()
-  const defaultTimeFrame = getCurrentTimeFrame()
-
-  const [selectedDay, setSelectedDay] = useState<string>(defaultDay)
-  const [selectedTimeFrame, setSelectedTimeFrame] =
-    useState<string>(defaultTimeFrame)
-  const [showScheduled, setShowScheduled] = useState<boolean>(
-    isScheduledMode(filterParams)
-  )
-
-  const facetOptions = showScheduled ? scheduledFacets : unscheduledFacets
+    facetOptions,
+    facetsError,
+    retryFacets,
+    selectedDay,
+    selectedTimeFrame,
+    showScheduled,
+    activeFilterCount,
+    hasActiveFilters,
+    handleQueryChange,
+    handleTimeChange,
+    handleToggle,
+    handleExclusiveToggle,
+    handleScheduledChange,
+    clearAllFilters,
+  } = useFilterControls(filterParams, sendFilterSelectionsToParent)
 
   const { open: filtersOpen, onToggle: onFiltersToggle } = useDisclosure({
     defaultOpen: false,
@@ -123,74 +108,6 @@ export function Filter({
     features: featuresDisclosure,
     communities: communitiesDisclosure,
     languages: languagesDisclosure,
-  }
-
-  const { count: activeFilterCount, hasActive: hasActiveFilters } =
-    getActiveFiltersStatus(
-      filterParams,
-      selectedDay,
-      defaultDay,
-      selectedTimeFrame,
-      defaultTimeFrame
-    )
-
-  const handleQueryChange = useCallback(
-    (query: string) => {
-      sendFilterSelectionsToParent((prev: URLSearchParams) =>
-        updateQueryParams(prev, query)
-      )
-    },
-    [sendFilterSelectionsToParent]
-  )
-
-  const handleTimeChange = (day: string, timeFrame: string) => {
-    setSelectedDay(day)
-    setSelectedTimeFrame(timeFrame)
-    sendFilterSelectionsToParent((prev: URLSearchParams) =>
-      updateTimeParams(prev, day, timeFrame)
-    )
-  }
-
-  const handleToggle = (category: string) => (chosen: string) => {
-    sendFilterSelectionsToParent((prev: URLSearchParams) => {
-      const newOptions = toggleArrayElement(
-        filterParams.getAll(category),
-        chosen
-      )
-      prev.delete(category)
-      newOptions.forEach((option) => {
-        prev.append(category, option)
-      })
-      return prev
-    })
-  }
-
-  const handleExclusiveToggle = (category: string) => (chosen: string) => {
-    sendFilterSelectionsToParent((prev: URLSearchParams) => {
-      const currentSelections = filterParams.getAll(category)
-      const isAlreadySelected = currentSelections.includes(chosen)
-      prev.delete(category)
-      if (!isAlreadySelected) {
-        prev.append(category, chosen)
-      }
-      return prev
-    })
-  }
-
-  const handleScheduledChange = (isScheduled: boolean) => {
-    setShowScheduled(isScheduled)
-    setSelectedDay(defaultDay)
-    setSelectedTimeFrame(defaultTimeFrame)
-    sendFilterSelectionsToParent(
-      updateScheduledParam(new URLSearchParams(), isScheduled)
-    )
-  }
-
-  const clearAllFilters = () => {
-    setSelectedDay(defaultDay)
-    setSelectedTimeFrame(defaultTimeFrame)
-    setShowScheduled(true)
-    sendFilterSelectionsToParent(new URLSearchParams())
   }
 
   return (
@@ -298,26 +215,4 @@ export function Filter({
       </VStack>
     </Box>
   )
-}
-
-function getActiveFiltersStatus(
-  filterParams: URLSearchParams,
-  selectedDay: string,
-  defaultDay: string,
-  selectedTimeFrame: string,
-  defaultTimeFrame: string
-) {
-  const filterKeys = ["features", "formats", "type", "communities", "languages"]
-  const filterCounts = filterKeys.map((key) => filterParams.getAll(key).length)
-  const isScheduled = isScheduledMode(filterParams)
-  const totalCount =
-    (filterParams.get("nameQuery") ? 1 : 0) +
-    (!isScheduled ? 1 : 0) +
-    (isScheduled && selectedDay !== defaultDay ? 1 : 0) +
-    (isScheduled && selectedTimeFrame !== defaultTimeFrame ? 1 : 0) +
-    filterCounts.reduce((a, b) => a + b, 0)
-  return {
-    count: totalCount,
-    hasActive: totalCount > 0,
-  }
 }

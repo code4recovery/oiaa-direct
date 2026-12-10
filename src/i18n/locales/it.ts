@@ -60,6 +60,12 @@ const it: TranslationStrings = {
   page_load_failed:
     "Si è verificato un errore durante il caricamento della pagina. Riprova tra un momento.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "Come partecipare",
+  show_more: "Mostra di più",
+  show_less: "Mostra meno",
+  loading_meetings: "Caricamento delle riunioni…",
+
   // Meeting time
   today: "Oggi",
   tomorrow: "Domani",

@@ -58,6 +58,12 @@ const pt: TranslationStrings = {
     "Não há nenhuma página neste endereço. Você pode procurar a reunião na lista.",
   page_load_failed: "Ocorreu um erro ao carregar esta página. Por favor, tente novamente em breve.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "Como entrar",
+  show_more: "Mostrar mais",
+  show_less: "Mostrar menos",
+  loading_meetings: "Carregando reuniões…",
+
   // Meeting time
   today: "Hoje",
   tomorrow: "Amanhã",

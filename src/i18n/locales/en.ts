@@ -57,6 +57,12 @@ const en: TranslationResource = {
     "There is no page at this address. You can look for the meeting in the list.",
   page_load_failed: "Something went wrong loading this page. Please try again in a moment.",
 
+  // The meeting list and a meeting's page: how to join, cut notes, loading
+  how_to_join: "How to join",
+  show_more: "Show more",
+  show_less: "Show less",
+  loading_meetings: "Loading meetings…",
+
   // Meeting time
   today: "Today",
   tomorrow: "Tomorrow",

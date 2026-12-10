@@ -1,9 +1,3 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react"
-
 import { useTranslation } from "react-i18next"
 
 import {
@@ -12,6 +6,7 @@ import {
 } from "@chakra-ui/react"
 
 import { SearchInput } from "./SearchInput"
+import { useSearchQuery } from "./useSearchQuery"
 
 interface SearchFilterProps {
   initialValue?: string
@@ -24,33 +19,12 @@ export function SearchFilter({
   onQueryChange,
   showMinCharWarning = true,
 }: SearchFilterProps) {
-  const [searchQuery, setSearchQuery] = useState(initialValue)
-  const [showWarning, setShowWarning] = useState(false)
-  const isInitialMount = useRef(true)
+  const { searchQuery, setSearchQuery, showWarning } = useSearchQuery(
+    initialValue,
+    onQueryChange,
+    showMinCharWarning
+  )
 
-  useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false
-      return
-    }
-
-    const delayDebounce = setTimeout(() => {
-      onQueryChange(searchQuery)
-    }, 300)
-
-    if (showMinCharWarning) {
-      setShowWarning(searchQuery.length > 0 && searchQuery.length < 3)
-    }
-
-    return () => {
-      clearTimeout(delayDebounce)
-    }
-  },
-  // Intentionally omitting onQueryChange from deps array
-  // See PR #63 for full discussion
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [searchQuery, showMinCharWarning])
-  
   const { t } = useTranslation()
 
   return (

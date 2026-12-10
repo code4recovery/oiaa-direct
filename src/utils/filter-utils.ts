@@ -11,6 +11,32 @@ export const TIME_FRAMES = {
 
 export type TimeFrame = keyof typeof TIME_FRAMES
 
+/** The choices of the Day and Time selects; `key` is the word in the language files. */
+export const DAY_KEYS = [
+  { value: "monday", key: "monday" },
+  { value: "tuesday", key: "tuesday" },
+  { value: "wednesday", key: "wednesday" },
+  { value: "thursday", key: "thursday" },
+  { value: "friday", key: "friday" },
+  { value: "saturday", key: "saturday" },
+  { value: "sunday", key: "sunday" },
+] as const
+
+export const TIME_FRAME_KEYS = [
+  { value: "morning", key: "morning" },
+  { value: "midday", key: "midday" },
+  { value: "afternoon", key: "afternoon" },
+  { value: "evening", key: "evening" },
+  { value: "night", key: "night" },
+] as const
+
+/** The Time select's 24 hourly choices after the five parts of the day: value "HH:mm", label in the visitor's locale. */
+export const hourlyOptions = (): { value: string; label: string }[] =>
+  Array.from({ length: 24 }, (_, hour) => {
+    const dt = DateTime.fromObject({ hour, minute: 0 })
+    return { value: dt.toFormat("HH:mm"), label: dt.toLocaleString(DateTime.TIME_SIMPLE) }
+  })
+
 /** Default query window (in hours) used when no named TimeFrame applies (e.g. a custom HH:MM time string). */
 export const DEFAULT_HOURS_WINDOW = 1
 
