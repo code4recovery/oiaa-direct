@@ -141,6 +141,12 @@ const ru: TranslationStrings = {
     C: "Закрытая",
   },
 
+  // What Open and Closed mean: under the Meeting Type filter and on a meeting's page
+  type_help: {
+    O: "Участвовать может любой желающий.",
+    C: "Только для тех, у кого есть проблема с алкоголем или желание бросить пить.",
+  },
+
   // Formats
   formats: {
     "11": "Медитация 11-го шага",

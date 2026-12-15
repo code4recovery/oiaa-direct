@@ -13,8 +13,10 @@ import {
   factRows,
   type Tag,
   tagList,
+  typeHelp,
 } from "./meeting-view"
 import { useMeetingTimes } from "./useMeetingTimes"
+import type { TypeHelpLine } from "./useTypeHelp"
 
 /** A meeting's name: the link to its page. The card around it is not a link. */
 export function NameLink({ meeting, as: Heading = "h3" }: { meeting: Meeting; as?: "h2" | "h3" }) {
@@ -97,6 +99,14 @@ export function Facts({ meeting, asText = false, title, element: Box = "div", cl
                 ))}
               </ul>
             )}
+            {row.tags.map((tag) => {
+              const help = tag.category === "type" ? typeHelp(t, tag.code) : undefined
+              return help ? (
+                <p key={tag.code} className="fact-help">
+                  {help}
+                </p>
+              ) : null
+            })}
           </dd>
         </div>
       ))}
@@ -108,6 +118,20 @@ export function Facts({ meeting, asText = false, title, element: Box = "div", cl
       {title && <h2>{title}</h2>}
       {list}
     </Box>
+  )
+}
+
+/** The lines of useTypeHelp, in plain view: the word in bold, then the sentence. Nothing to click. */
+export function TypeHelp({ lines, className }: { lines: TypeHelpLine[]; className: string }) {
+  if (!lines.length) return null
+  return (
+    <div className={className}>
+      {lines.map((line) => (
+        <p key={line.code}>
+          <strong>{line.label}</strong> <span id={line.id}>{line.text}</span>
+        </p>
+      ))}
+    </div>
   )
 }
 

@@ -142,6 +142,12 @@ const fa: TranslationStrings = {
     C: "بسته",
   },
 
+  // What Open and Closed mean: under the Meeting Type filter and on a meeting's page
+  type_help: {
+    O: "همه می‌توانند شرکت کنند.",
+    C: "فقط برای کسانی که با الکل مشکل دارند، یا تمایل به ترک مصرف الکل دارند.",
+  },
+
   // Formats — AA-specific literature titles kept close to Persian AA usage
   formats: {
     "11": "مراقبه گام یازدهم",

@@ -139,6 +139,12 @@ const ja: TranslationStrings = {
     C: "クローズド",
   },
 
+  // What Open and Closed mean: under the Meeting Type filter and on a meeting's page
+  type_help: {
+    O: "どなたでも参加できます。",
+    C: "飲酒に問題がある人、または飲酒をやめたいという願いを持つ人のみが参加できます。",
+  },
+
   // Formats
   formats: {
     "11": "ステップ11瞑想",

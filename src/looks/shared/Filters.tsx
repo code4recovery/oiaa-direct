@@ -23,10 +23,12 @@ import {
   TIME_FRAME_KEYS,
 } from "@/utils/filter-utils"
 
+import { TypeHelp } from "./parts"
 import {
   RetryButton,
   WarnBox,
 } from "./states"
+import { useTypeHelp } from "./useTypeHelp"
 
 interface FormProps {
   controls: FilterControls
@@ -169,23 +171,29 @@ function ScheduledToggle({ controls }: FormProps) {
   )
 }
 
+/** A group's chips; under Open and Closed what they mean. */
 function Chips({ entry }: { entry: CategoryFilterEntry }) {
+  const { lines, describedBy } = useTypeHelp(entry)
   return (
-    <div className="fchips">
-      {Object.entries(entry.options).map(([code, label]) => (
-        <button
-          key={code}
-          type="button"
-          className="fchip"
-          aria-pressed={entry.selected.includes(code)}
-          onClick={() => {
-            entry.onToggle(code)
-          }}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="fchips">
+        {Object.entries(entry.options).map(([code, label]) => (
+          <button
+            key={code}
+            type="button"
+            className="fchip"
+            aria-pressed={entry.selected.includes(code)}
+            aria-describedby={describedBy(code)}
+            onClick={() => {
+              entry.onToggle(code)
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <TypeHelp lines={lines} className="f-help" />
+    </>
   )
 }
 

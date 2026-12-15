@@ -81,6 +81,12 @@ export function tagList(meeting: Meeting, t: TFunction): Tag[] {
   )
 }
 
+/** What a meeting type means, in one sentence ("Anyone may attend."): only Open and Closed have one. */
+export function typeHelp(t: TFunction, code: string): string | undefined {
+  if (code !== "O" && code !== "C") return undefined
+  return t(`type_help.${code}`, { defaultValue: "" }) || undefined
+}
+
 export interface FactRow {
   category: CategoryKey
   title: string
