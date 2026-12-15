@@ -143,6 +143,12 @@ const it: TranslationStrings = {
     C: "Chiusa",
   },
 
+  // What Open and Closed mean: under the Meeting Type filter and on a meeting's page
+  type_help: {
+    O: "Chiunque può partecipare.",
+    C: "Solo per chi ha un problema con l'alcol o il desiderio di smettere di bere.",
+  },
+
   // Formats
   formats: {
     "11": "Meditazione dell'11° Passo",

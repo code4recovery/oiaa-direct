@@ -186,6 +186,10 @@
 #oiaa-look.oiaa .fchip[aria-pressed="true"] { background: var(--selBg); border-color: var(--selBg); color: var(--selText); font-weight: 600; }
 #oiaa-look.oiaa .fchip:focus-visible { border-radius: 999px; }
 #oiaa-look .f-clear { align-self: flex-start; }
+/* what Open and Closed mean, under the Meeting Type chips: in a phone's section its gap already sets them apart */
+#oiaa-look :is(.f-help, .cl-type-help) *, #oiaa-look .fact-help { overflow-wrap: anywhere; }
+#oiaa-look .f-help { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text2); }
+#oiaa-look .fsec-b .f-help { margin-top: 0; }
 
 /* filters at the side (Full cards, Join panel) */
 #oiaa-look .layout--side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
@@ -420,6 +424,7 @@
 #oiaa-look .facts { display: flex; flex-direction: column; gap: 14px; margin: 0; }
 #oiaa-look.oiaa .fact dt { margin: 0 0 6px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--text2); }
 #oiaa-look .fact dd { margin: 0; }
+#oiaa-look.oiaa .fact-help { margin-top: 6px !important; font-size: 13px; line-height: 1.5; color: var(--text2); }
 #oiaa-look .g-list { display: flex; flex-direction: column; }
 #oiaa-look .g-row {
   display: grid;

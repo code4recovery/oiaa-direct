@@ -29,11 +29,13 @@ import { CalendarButton } from "@/looks/shared/GroupActions"
 import {
   meetingTimes,
   tagList,
+  typeHelp,
 } from "@/looks/shared/meeting-view"
 import { NotesFull } from "@/looks/shared/Notes"
 import {
   MeetingName,
   NameLink,
+  TypeHelp,
 } from "@/looks/shared/parts"
 import type {
   LookListProps,
@@ -170,6 +172,16 @@ export function ClassicTags({ meeting, chosen }: { meeting: Meeting; chosen?: UR
   )
 }
 
+/** Under the tags of a meeting's page: what its Open or Closed means. Not on the list. */
+function ClassicTypeHelp({ meeting }: { meeting: Meeting }) {
+  const { t } = useTranslation()
+  const lines = tagList(meeting, t).flatMap((tag) => {
+    const text = tag.category === "type" ? typeHelp(t, tag.code) : undefined
+    return text ? [{ code: tag.code, label: tag.label, text }] : []
+  })
+  return <TypeHelp lines={lines} className="cl-type-help" />
+}
+
 /** A meeting on the list: the old page's card, every part open. */
 function Card({ meeting, chosen }: { meeting: Meeting; chosen: URLSearchParams }) {
   const { t } = useTranslation()
@@ -261,7 +273,8 @@ function GroupMeetings({ meeting, group }: LookMeetingProps) {
 
 /**
  * A meeting's own page: the list's card, alone, in the list's column. Under the name the meeting's own time and
- * zone when they are not the visitor's, and its length; the group's meetings between the buttons and the tags.
+ * zone when they are not the visitor's, and its length; the group's meetings between the buttons and the tags;
+ * under the tags what its Open or Closed means.
  */
 export function ClassicMeeting({ meeting, group }: LookMeetingProps) {
   const { t } = useTranslation()
@@ -283,6 +296,7 @@ export function ClassicMeeting({ meeting, group }: LookMeetingProps) {
       <ClassicButtons meeting={meeting} />
       <GroupMeetings meeting={meeting} group={group} />
       <ClassicTags meeting={meeting} />
+      <ClassicTypeHelp meeting={meeting} />
     </article>
   )
 }

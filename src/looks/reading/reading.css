@@ -121,6 +121,7 @@
 #oiaa-look.oiaa .facts--text .fact dt { margin: 0; font-size: 15px; }
 #oiaa-look .facts--text .fact dd { font-size: 16px; color: var(--text); }
 #oiaa-look .facts--text { gap: 8px; }
+#oiaa-look.oiaa .facts--text .fact-help { margin-top: 2px !important; font-size: 15px; }
 
 @media (max-width: 767px) {
   #oiaa-look .m-reading { padding: 24px 0; }

@@ -251,7 +251,7 @@ describe("a meeting's own page", () => {
       )
     })
     const card = must(container.querySelector<HTMLElement>("article"))
-    expect([...card.children].map((part) => part.className)).toEqual(["cl-head", "cl-join", "notes", "cl-acts", "cl-group", "cl-tags"])
+    expect([...card.children].map((part) => part.className)).toEqual(["cl-head", "cl-join", "notes", "cl-acts", "cl-group", "cl-tags", "cl-type-help"])
     const head = must(card.querySelector<HTMLButtonElement>(".cl-group-h"))
     expect(head.textContent).toBe("3A Checkup From the Neck Up")
     expect(head.getAttribute("aria-expanded")).toBe("false")

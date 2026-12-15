@@ -388,6 +388,11 @@
 }
 #oiaa-look.oiaa[data-look="classic"] li.cl-tag.is-chosen { border-color: var(--gray-200); color: var(--gray-800); }
 
+/* what Open and Closed mean: under the Meeting Type filters, and under the tags of a meeting's page (closer to
+   them than the card's 20px), in the quiet grey */
+#oiaa-look.oiaa[data-look="classic"] .cl-type-help { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--quiet); }
+#oiaa-look.oiaa[data-look="classic"] .cl-card > .cl-type-help { margin-top: -12px; }
+
 /* ---------- states ---------- */
 #oiaa-look.oiaa[data-look="classic"] .cl-loading { display: flex; justify-content: center; padding: 24px 0; }
 #oiaa-look.oiaa[data-look="classic"] .cl-spinner {

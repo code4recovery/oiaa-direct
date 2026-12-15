@@ -21,7 +21,9 @@ import type {
   FilterControls,
 } from "@/components/filters/useFilterControls"
 import { useSearchQuery } from "@/components/filters/useSearchQuery"
+import { TypeHelp } from "@/looks/shared/parts"
 import type { LookFiltersProps } from "@/looks/shared/types"
+import { useTypeHelp } from "@/looks/shared/useTypeHelp"
 import {
   DAY_KEYS,
   hourlyOptions,
@@ -189,9 +191,13 @@ function DayTime({ controls }: FormProps) {
   )
 }
 
-/** One group of filters, with no heading drawn (the old page has none); a screen reader hears its name. */
+/**
+ * One group of filters, with no heading drawn (the old page has none); a screen reader hears its name. Under Open
+ * and Closed what they mean.
+ */
 function FilterGroup({ entry }: { entry: CategoryFilterEntry }) {
   const titleId = useId()
+  const { lines, describedBy } = useTypeHelp(entry)
   return (
     <div role="group" aria-labelledby={titleId}>
       <h3 id={titleId} className="sr">
@@ -204,6 +210,7 @@ function FilterGroup({ entry }: { entry: CategoryFilterEntry }) {
             type="button"
             className="cl-chip"
             aria-pressed={entry.selected.includes(code)}
+            aria-describedby={describedBy(code)}
             onClick={() => {
               entry.onToggle(code)
             }}
@@ -212,6 +219,7 @@ function FilterGroup({ entry }: { entry: CategoryFilterEntry }) {
           </button>
         ))}
       </div>
+      <TypeHelp lines={lines} className="cl-type-help" />
     </div>
   )
 }
