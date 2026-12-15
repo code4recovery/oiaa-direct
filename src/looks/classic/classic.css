@@ -418,3 +418,35 @@
 /* while the meeting loads, the spinner stands alone, as on the old page */
 #oiaa-look.oiaa[data-look="classic"] .wrap:has(> .cl-loading--page) > .cl-back { display: none; }
 #oiaa-look.oiaa[data-look="classic"] .cl-col.cl-card { margin-bottom: 0; }
+
+/* ---------- return to a meeting: above the search and the filters ----------
+   A heading, the old page's white card per meeting (up to three side by side, each a third of the width), then the
+   note and "Clear this list". The heading and the note stand on the page, outside the cards; in a card the blue
+   button is under its meeting's name, as on a card of the list. */
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-title { font-size: 18px !important; font-weight: 700 !important; line-height: 1.33 !important; color: var(--gray-800); }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#oiaa-look.oiaa[data-look="classic"] li.cl-rtm-row { gap: 12px; min-width: 0; margin: 0 !important; padding: 16px !important; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-name,
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-name:visited { color: var(--gray-800); font-size: 18px; font-weight: 700; line-height: 1.33; text-decoration: none !important; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-name bdi { overflow-wrap: anywhere; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-name:hover { color: var(--gray-800); text-decoration: underline !important; text-underline-offset: auto; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-time { font-size: 16px; line-height: 1.5; color: var(--quiet); }
+/* at the card's start and at its foot, so the buttons of cards side by side line up; words too long for a narrow
+   card ("Partecipa alla riunione" in a third of a tablet's width) wrap inside the button */
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-row .cl-btn { align-self: flex-start; max-width: 100%; margin-top: auto; height: auto; min-height: 40px; padding-block: 4px !important; white-space: normal; }
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 14px; line-height: 1.5; color: var(--quiet); }
+/* beside the note it belongs to, not at the far end of the page */
+#oiaa-look.oiaa[data-look="classic"] .cl-rtm-foot .cl-clear { margin-inline-start: 0; }
+@media (max-width: 767px) {
+  #oiaa-look.oiaa[data-look="classic"] .cl-rtm { margin-bottom: 20px; }
+  #oiaa-look.oiaa[data-look="classic"] .cl-rtm-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #oiaa-look.oiaa[data-look="classic"] li.cl-rtm-row { padding: 12px !important; }
+  /* at the card's start, as on a card of the list; tall enough for a thumb */
+  #oiaa-look.oiaa[data-look="classic"] .cl-rtm-row .cl-btn { min-height: 44px; }
+}
+
+/* A meeting that is in the box, on the list: its card ringed in the buttons' blue, "Joined at ..." on its top edge */
+#oiaa-look.oiaa[data-look="classic"] .cl-card.is-joined { position: relative; border-color: var(--blue-600); box-shadow: 0 0 0 1px var(--blue-600), var(--shadow-md); }
+#oiaa-look.oiaa[data-look="classic"] .joined-mark { inset-inline-start: 12px; max-width: calc(100% - 24px); padding: 1px 8px; border-radius: 2px; background: var(--blue-600); color: var(--white); }

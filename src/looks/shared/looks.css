@@ -253,6 +253,68 @@
 #oiaa-look .summary-count { font-size: 15px; font-weight: 400; color: var(--text2); margin-inline-start: 6px; }
 #oiaa-look .layout--top .summary { margin-top: 20px; }
 
+/* ---------- return to a meeting: first on the list page after a Join press, full width ----------
+   A heading, a small card per meeting, then the note and "Clear this list". The heading and the note are about the
+   whole list, so they stand on the page, outside the cards. A card is the look's own card: the meeting's name, the
+   time of the press and, under them, the look's main button, as on a card of the list. Up to three cards side by
+   side, each a third of the width whatever their number, so a second and a third meeting add no height.
+   The area holds the box and its gap below, so its height is what the box adds to the page (ReturnToMeeting.tsx
+   scrolls by it). */
+#oiaa-look .rtm-area { display: flow-root; }
+#oiaa-look .rtm { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+#oiaa-look.oiaa .rtm-title { font-size: 18px !important; line-height: 1.3 !important; font-weight: 700 !important; color: var(--text); }
+#oiaa-look .rtm-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#oiaa-look .rtm-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+#oiaa-look.oiaa li.rtm-row { padding: 16px !important; }
+#oiaa-look .rtm-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#oiaa-look.oiaa .rtm-name, #oiaa-look.oiaa .rtm-name:visited { color: var(--name); font-size: 17px; font-weight: 700; line-height: 1.3; text-decoration: none !important; }
+#oiaa-look.oiaa .rtm-name bdi { overflow-wrap: anywhere; }
+#oiaa-look.oiaa .rtm-name:hover { color: var(--name); text-decoration: underline !important; text-underline-offset: 3px; }
+#oiaa-look .rtm-time { font-size: 14px; color: var(--text2); }
+/* The button under the name, at the card's start and at the card's foot: the buttons of cards side by side line up
+   under names of one line and of two. A long label (Russian "Join by Phone") wraps inside its button. */
+#oiaa-look.oiaa .rtm-row .btn { align-self: flex-start; max-width: 100%; margin-top: auto; white-space: normal; padding-block: 8px; }
+#oiaa-look .rtm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+#oiaa-look .rtm-note { font-size: 13px; color: var(--text2); }
+/* on a phone: the cards one under another; in each the name and the time, then the button across the card */
+@media (max-width: 767px) {
+  #oiaa-look .rtm { margin-bottom: 20px; }
+  #oiaa-look .rtm-rows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #oiaa-look.oiaa .rtm-row .btn { width: 100%; }
+}
+
+/* ---------- a meeting that is in "Return to a meeting": its card on the list ----------
+   A ring in the look's main colour around the card and "Joined at 7:42 PM" on its top edge, for as long as its row
+   is in the box. Neither takes room: the card is as tall as before, so the list does not move when the mark comes
+   or goes. The Join button stays as it is: it is still the way in. */
+#oiaa-look .m.is-joined { position: relative; border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+#oiaa-look .joined-mark {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 16px;
+  max-width: calc(100% - 32px);
+  /* more of it above the edge than under it: clear of the card's first line on a phone */
+  transform: translateY(-60%);
+  padding: 2px 10px;
+  border-radius: var(--r-chip);
+  background: var(--selBg);
+  color: var(--selText);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ---------- parts of a meeting ---------- */
 #oiaa-look.oiaa .m-name { font-size: 20px !important; line-height: 1.3 !important; font-weight: 700 !important; letter-spacing: normal !important; overflow-wrap: anywhere; }
 #oiaa-look.oiaa .m-name a, #oiaa-look.oiaa .m-name a:visited { color: var(--name); text-decoration: none !important; }

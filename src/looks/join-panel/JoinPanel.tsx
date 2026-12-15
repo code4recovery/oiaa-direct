@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import type { Meeting } from "@/meetingTypes"
 import { GroupActions } from "@/looks/shared/GroupActions"
 import { JoinBlock } from "@/looks/shared/JoinBlock"
+import { JoinedMark } from "@/looks/shared/JoinedMark"
 import {
   GroupMeetings,
   NoteSections,
@@ -26,6 +27,7 @@ import type {
   LookListProps,
   LookMeetingProps,
 } from "@/looks/shared/types"
+import { useJoinedAt } from "@/looks/shared/useJoinedAt"
 import { useMeetingTimes } from "@/looks/shared/useMeetingTimes"
 import {
   getJoinWays,
@@ -42,13 +44,16 @@ function Card({ meeting }: { meeting: Meeting }) {
   const { t } = useTranslation()
   const { times, meetingTimeLine } = useMeetingTimes(meeting)
   const hasPanel = hasJoinBlock(getJoinWays(meeting))
+  const joinedAt = useJoinedAt(meeting.slug)
+  const shape = hasPanel ? "m m-join-panel" : "m m-join-panel m-join-panel--nojoin"
   return (
-    <article className={hasPanel ? "m m-join-panel" : "m m-join-panel m-join-panel--nojoin"}>
+    <article className={joinedAt === undefined ? shape : `${shape} is-joined`}>
       <div className="m-join-panel-info">
         <p className="m-time">
           <strong>{times ? `${times.userDay} · ${times.userTime}` : t("ongoing")}</strong>
         </p>
         <NameLink meeting={meeting} />
+        <JoinedMark at={joinedAt} />
         {meetingTimeLine && <p className="t-orig">{meetingTimeLine}</p>}
         <NotesClamped lines={listNotes(meeting)} clamp={3} />
         <Tags meeting={meeting} />

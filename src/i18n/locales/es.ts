@@ -66,6 +66,13 @@ const es: TranslationStrings = {
   show_less: "Mostrar menos",
   loading_meetings: "Cargando reuniones…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "Volver a una reunión",
+  return_joined_at: "Se unió: {{time}}",
+  return_note: "Guardado solo en este navegador, durante 3 horas.",
+  return_clear: "Borrar esta lista",
+  return_cleared: "Lista borrada.",
+
   // Meeting time
   today: "Hoy",
   tomorrow: "Mañana",

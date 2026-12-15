@@ -65,6 +65,13 @@ const fr: TranslationStrings = {
   show_less: "Afficher moins",
   loading_meetings: "Chargement des réunions…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "Revenir à une réunion",
+  return_joined_at: "Rejointe à {{time}}",
+  return_note: "Enregistré uniquement dans ce navigateur, pendant 3 heures.",
+  return_clear: "Effacer cette liste",
+  return_cleared: "Liste effacée.",
+
   // Meeting time
   today: "Aujourd'hui",
   tomorrow: "Demain",

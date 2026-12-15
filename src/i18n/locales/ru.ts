@@ -64,6 +64,13 @@ const ru: TranslationStrings = {
   show_less: "Свернуть",
   loading_meetings: "Загрузка встреч…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "Вернуться на встречу",
+  return_joined_at: "Вы подключились в {{time}}",
+  return_note: "Сохраняется только в этом браузере на 3 часа.",
+  return_clear: "Очистить этот список",
+  return_cleared: "Список очищен.",
+
   // Meeting time
   today: "Сегодня",
   tomorrow: "Завтра",

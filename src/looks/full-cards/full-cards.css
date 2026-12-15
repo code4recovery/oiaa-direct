@@ -114,3 +114,6 @@
   #oiaa-look[data-look="full-cards"] .mp-full-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   #oiaa-look[data-look="full-cards"] .mp-main { gap: 16px; }
 }
+
+/* "Return to a meeting": each meeting in the look's card, with its cyan edge */
+#oiaa-look[data-look="full-cards"] .rtm-row { border-top: 3px solid var(--accent); }

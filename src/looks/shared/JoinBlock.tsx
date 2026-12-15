@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next"
 import { LinkedText } from "@/components/meetings/LinkedText"
 import type { Meeting } from "@/meetingTypes"
 import { getJoinWays } from "@/utils/join-details"
+import { joinPress } from "@/utils/recent-joins"
 import { getServiceProviderNameFromUrl } from "@/utils/videoServices"
 
 export interface JoinBlockProps {
@@ -29,7 +30,8 @@ const iconProps = { className: "ic", size: 16, "aria-hidden": true, focusable: "
 /**
  * How to join: one line per way in, the button and the join details as the meeting's contact typed them.
  * With no link and no phone, the group's website (or else its email) takes the main button's place.
- * Draws nothing when there is no way in at all.
+ * Draws nothing when there is no way in at all. A press on the video, phone or website button puts the meeting in
+ * "Return to a meeting" (utils/recent-joins.ts); the email button does not.
  */
 export function JoinBlock({ meeting, variant, caption = false, className }: JoinBlockProps) {
   const { t } = useTranslation()
@@ -44,7 +46,13 @@ export function JoinBlock({ meeting, variant, caption = false, className }: Join
     rows.push(
       <div key="video" className="join-row">
         {ways.url && (
-          <a className="btn btn-primary" href={ways.url} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn btn-primary"
+            href={ways.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...joinPress(meeting, "video", ways.url)}
+          >
             <VideoIcon {...iconProps} />
             <span>{label}</span>
           </a>
@@ -66,6 +74,7 @@ export function JoinBlock({ meeting, variant, caption = false, className }: Join
             className={ways.url ? "btn btn-outline" : "btn btn-primary"}
             href={ways.tel}
             title={t("call_phone", { phone: ways.phone })}
+            {...joinPress(meeting, "phone", ways.tel)}
           >
             <FaPhoneAlt {...iconProps} />
             <span>{t("join_by_phone")}</span>
@@ -90,7 +99,13 @@ export function JoinBlock({ meeting, variant, caption = false, className }: Join
   if (ways.standIn === "website" && ways.website) {
     rows.push(
       <div key="website" className="join-row">
-        <a className="btn btn-primary" href={ways.website} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btn-primary"
+          href={ways.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          {...joinPress(meeting, "website", ways.website)}
+        >
           <FaLink {...iconProps} />
           <span>{t("visit_website")}</span>
         </a>

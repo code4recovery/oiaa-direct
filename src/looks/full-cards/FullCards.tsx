@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next"
 import type { Meeting } from "@/meetingTypes"
 import { GroupActions } from "@/looks/shared/GroupActions"
 import { JoinBlock } from "@/looks/shared/JoinBlock"
+import { JoinedMark } from "@/looks/shared/JoinedMark"
 import {
   GroupMeetings,
   NoteSections,
@@ -27,15 +28,18 @@ import type {
   LookListProps,
   LookMeetingProps,
 } from "@/looks/shared/types"
+import { useJoinedAt } from "@/looks/shared/useJoinedAt"
 import { useMeetingTimes } from "@/looks/shared/useMeetingTimes"
 
 /** Full cards: every meeting open on the list, nothing folded. */
 function Card({ meeting }: { meeting: Meeting }) {
   const { t } = useTranslation()
   const { times, meetingTimeLine } = useMeetingTimes(meeting)
+  const joinedAt = useJoinedAt(meeting.slug)
   return (
-    <article className="m m-full-cards">
+    <article className={joinedAt === undefined ? "m m-full-cards" : "m m-full-cards is-joined"}>
       <NameLink meeting={meeting} />
+      <JoinedMark at={joinedAt} />
       <p className="m-time">
         <FaClock className="ic" size={16} aria-hidden focusable="false" />
         <strong>{times ? `${times.userDay} ${times.userTime}` : t("ongoing")}</strong>
