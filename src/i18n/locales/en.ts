@@ -63,6 +63,13 @@ const en: TranslationResource = {
   show_less: "Show less",
   loading_meetings: "Loading meetings…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "Return to a meeting",
+  return_joined_at: "Joined at {{time}}",
+  return_note: "Saved only in this browser, for 3 hours.",
+  return_clear: "Clear this list",
+  return_cleared: "List cleared.",
+
   // Meeting time
   today: "Today",
   tomorrow: "Tomorrow",

@@ -51,6 +51,10 @@ export function meetingTimes(
   }
 }
 
+/** The time of a Join press in the visitor's zone, as the meetings' times are written ("7:42 PM"). */
+export const joinedTime = (at: number, language: string): string =>
+  DateTime.fromMillis(at).setLocale(language).toLocaleString(TIME_FORMAT)
+
 const NAMESPACE: Record<CategoryKey, string> = {
   type: "types",
   formats: "formats",

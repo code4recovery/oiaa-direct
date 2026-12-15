@@ -6,6 +6,7 @@ import type {
   Meeting,
   RelatedGroupInfo,
 } from "@/meetingTypes"
+import type { RecentJoin } from "@/utils/recent-joins"
 
 export interface LookListProps {
   /** Every meeting of the answer, in the list's order */
@@ -23,6 +24,14 @@ export interface LookFiltersProps {
   controls: FilterControls
   /** Below 768px: the filters stand above the list */
   phone: boolean
+}
+
+/** "Return to a meeting", at the top of the list page after a Join press */
+export interface ReturnBoxProps {
+  /** Newest first, one to three */
+  joins: RecentJoin[]
+  /** "Clear this list" */
+  onClear: () => void
 }
 
 export interface RetryProps {
@@ -62,6 +71,8 @@ interface LookParts {
   MeetingPage: ComponentType<LookMeetingProps>
   /** The states the look draws its own way; the others are the shared ones */
   states?: Partial<LookStates>
+  /** "Return to a meeting" drawn the look's own way (Classic); the shared box (ReturnToMeeting.tsx) otherwise */
+  ReturnBox?: ComponentType<ReturnBoxProps>
 }
 
 /**

@@ -1,4 +1,7 @@
-import type { ReactNode } from "react"
+import {
+  type ReactNode,
+  useEffect,
+} from "react"
 
 import type { ColorModeProviderProps } from "@/components/ui/color-mode"
 import { Provider } from "@/components/ui/provider"
@@ -6,6 +9,7 @@ import { LookContext, useLook } from "@/looks/look-context"
 import { lookFor } from "@/looks/looks"
 import { LookArea } from "@/looks/shared/LookArea"
 import type { LookDefinition } from "@/looks/shared/types"
+import { forgetOldJoins } from "@/utils/recent-joins"
 
 type LooksProviderProps = ColorModeProviderProps & {
   /** The site's setting "Look" as it arrives (window.OIAA_CONFIG.look); anything unknown is the default look */
@@ -29,8 +33,22 @@ export function LooksProvider({ look, ...props }: LooksProviderProps) {
   )
 }
 
-/** A page of the plugin in the site's look. */
+/**
+ * A page of the plugin in the site's look. When it opens, the Join presses older than three hours are erased from
+ * this browser ("Return to a meeting", utils/recent-joins.ts); a browser that has none keeps nothing.
+ */
 export function PageArea({ children }: { children: (look: LookDefinition) => ReactNode }) {
   const look = useLook()
+  useEffect(() => {
+    forgetOldJoins()
+    // A return from the browser's back-forward cache does not remount this page.
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) forgetOldJoins()
+    }
+    window.addEventListener("pageshow", onShow)
+    return () => {
+      window.removeEventListener("pageshow", onShow)
+    }
+  }, [])
   return <LookArea look={look}>{children(look)}</LookArea>
 }

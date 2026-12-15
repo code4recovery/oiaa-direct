@@ -65,6 +65,13 @@ const fa: TranslationStrings = {
   show_less: "نمایش کمتر",
   loading_meetings: "در حال بارگذاری جلسات…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "بازگشت به جلسه",
+  return_joined_at: "ساعت {{time}} پیوستید",
+  return_note: "فقط در همین مرورگر و به مدت ۳ ساعت ذخیره می‌شود.",
+  return_clear: "پاک کردن این فهرست",
+  return_cleared: "فهرست پاک شد.",
+
   // Meeting time
   today: "امروز",
   tomorrow: "فردا",

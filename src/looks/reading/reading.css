@@ -130,3 +130,16 @@
   #oiaa-look.oiaa[data-look="reading"] .mp-name { font-size: 27px !important; }
   #oiaa-look .facts--text .fact { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+/* "Return to a meeting": in the reading column, its heading and names in the serif */
+#oiaa-look[data-look="reading"] .rtm-area { max-width: 760px; margin-inline: auto; }
+#oiaa-look[data-look="reading"] .rtm-row { border-radius: var(--r-box); }
+#oiaa-look.oiaa[data-look="reading"] :is(.rtm-title, .rtm-name) {
+  font-family: Charter, "Bitstream Charter", Cambria, "Noto Serif", Georgia, serif;
+}
+
+/* A meeting that is in the box, on the list: no card to ring here, so its rule above is drawn in the main colour,
+   twice as thick, with "Joined at ..." on it */
+#oiaa-look[data-look="reading"] .m.is-joined { box-shadow: 0 -1px 0 var(--primary); }
+/* centred on the rule: the count line is close above it */
+#oiaa-look[data-look="reading"] .joined-mark { inset-inline-start: 0; max-width: 100%; transform: translateY(-50%); }

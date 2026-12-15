@@ -62,6 +62,13 @@ const ja: TranslationStrings = {
   show_less: "閉じる",
   loading_meetings: "ミーティングを読み込み中…",
 
+  // "Return to a meeting": the box at the top of the list after a Join press
+  return_title: "ミーティングに戻る",
+  return_joined_at: "{{time}}に参加",
+  return_note: "このブラウザにのみ3時間保存されます。",
+  return_clear: "この一覧を消去",
+  return_cleared: "一覧を消去しました。",
+
   // Meeting time
   today: "今日",
   tomorrow: "明日",

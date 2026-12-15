@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import type { Meeting } from "@/meetingTypes"
 import { GroupActions } from "@/looks/shared/GroupActions"
 import { JoinBlock } from "@/looks/shared/JoinBlock"
+import { JoinedMark } from "@/looks/shared/JoinedMark"
 import {
   GroupMeetings,
   NoteSections,
@@ -26,14 +27,16 @@ import type {
   LookListProps,
   LookMeetingProps,
 } from "@/looks/shared/types"
+import { useJoinedAt } from "@/looks/shared/useJoinedAt"
 import { useMeetingTimes } from "@/looks/shared/useMeetingTimes"
 
 /** Reading: one quiet column, serif names, no boxes, everything open. */
 function Block({ meeting }: { meeting: Meeting }) {
   const { t } = useTranslation()
   const { times, meetingTimeLine } = useMeetingTimes(meeting)
+  const joinedAt = useJoinedAt(meeting.slug)
   return (
-    <article className="m m-reading">
+    <article className={joinedAt === undefined ? "m m-reading" : "m m-reading is-joined"}>
       <p className="m-time">
         <strong>{times ? `${times.userDay} ${times.userTime}` : t("ongoing")}</strong>
         {meetingTimeLine && (
@@ -46,6 +49,7 @@ function Block({ meeting }: { meeting: Meeting }) {
         )}
       </p>
       <NameLink meeting={meeting} />
+      <JoinedMark at={joinedAt} />
       <JoinBlock meeting={meeting} variant="inline" />
       <NotesFull lines={listNotes(meeting)} />
       <TagsText meeting={meeting} />

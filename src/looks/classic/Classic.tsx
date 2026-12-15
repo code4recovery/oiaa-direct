@@ -26,6 +26,7 @@ import {
 import { LinkedText } from "@/components/meetings/LinkedText"
 import type { Meeting } from "@/meetingTypes"
 import { CalendarButton } from "@/looks/shared/GroupActions"
+import { JoinedMark } from "@/looks/shared/JoinedMark"
 import {
   meetingTimes,
   tagList,
@@ -39,10 +40,12 @@ import type {
   LookListProps,
   LookMeetingProps,
 } from "@/looks/shared/types"
+import { useJoinedAt } from "@/looks/shared/useJoinedAt"
 import { useMeetingTimes } from "@/looks/shared/useMeetingTimes"
 import { getJoinWays } from "@/utils/join-details"
 import { dialBreakParts } from "@/utils/linkify"
 import { isScheduledMeeting } from "@/utils/meetings-utils"
+import { joinPress } from "@/utils/recent-joins"
 import { getServiceProviderNameFromUrl } from "@/utils/videoServices"
 
 import {
@@ -66,6 +69,7 @@ const dialText = (text: string) =>
  * The ways in, one line each: a blue button with the service's name ("Zoom") and, beside it, the join notes as the
  * meeting's contact typed them; then "Phone", which dials, with the number and the phone notes beside it. With no
  * link and no phone nothing is drawn here: the group's Email and Website stay grey below, as on the old page.
+ * A press on the blue buttons or on the number puts the meeting in "Return to a meeting" (ClassicReturn.tsx).
  */
 export function ClassicJoin({ meeting }: { meeting: Meeting }) {
   const { t } = useTranslation()
@@ -77,7 +81,13 @@ export function ClassicJoin({ meeting }: { meeting: Meeting }) {
     rows.push(
       <div key="video" className="cl-join-row">
         {ways.url && (
-          <a className="cl-btn cl-btn--blue" href={ways.url} target="_blank" rel="noopener noreferrer">
+          <a
+            className="cl-btn cl-btn--blue"
+            href={ways.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...joinPress(meeting, "video", ways.url)}
+          >
             <HiOutlineVideoCamera {...ic} />
             <span>{service?.isOk() ? service.value : t("join_meeting")}</span>
           </a>
@@ -95,13 +105,28 @@ export function ClassicJoin({ meeting }: { meeting: Meeting }) {
     rows.push(
       <div key="phone" className="cl-join-row">
         {ways.tel && ways.phone && (
-          <a className="cl-btn cl-btn--blue" href={ways.tel} title={t("call_phone", { phone: ways.phone })}>
+          <a
+            className="cl-btn cl-btn--blue"
+            href={ways.tel}
+            title={t("call_phone", { phone: ways.phone })}
+            {...joinPress(meeting, "phone", ways.tel)}
+          >
             <HiOutlinePhone {...ic} />
             <span>{t("phone")}</span>
           </a>
         )}
         <div className="cl-jn" translate="no" dir="auto">
-          {ways.phone && <bdi>{ways.tel ? <a href={ways.tel}>{dialText(ways.phone)}</a> : dialText(ways.phone)}</bdi>}
+          {ways.phone && (
+            <bdi>
+              {ways.tel ? (
+                <a href={ways.tel} {...joinPress(meeting, "phone", ways.tel)}>
+                  {dialText(ways.phone)}
+                </a>
+              ) : (
+                dialText(ways.phone)
+              )}
+            </bdi>
+          )}
           {ways.phone && ways.phoneNotes && "\n"}
           {ways.phoneNotes && <LinkedText text={ways.phoneNotes} dial />}
         </div>
@@ -117,7 +142,10 @@ export function ClassicJoin({ meeting }: { meeting: Meeting }) {
   )
 }
 
-/** The group's grey buttons: Email, Website, and Calendar for a meeting with a day and time. */
+/**
+ * The group's grey buttons: Email, Website, and Calendar for a meeting with a day and time. Where the meeting has no
+ * link and no phone, Website is its way in: a press puts it in "Return to a meeting".
+ */
 export function ClassicButtons({ meeting }: { meeting: Meeting }) {
   const { t } = useTranslation()
   const ways = getJoinWays(meeting)
@@ -131,7 +159,13 @@ export function ClassicButtons({ meeting }: { meeting: Meeting }) {
         </a>
       )}
       {ways.website && (
-        <a className="cl-btn cl-btn--grey" href={ways.website} target="_blank" rel="noopener noreferrer">
+        <a
+          className="cl-btn cl-btn--grey"
+          href={ways.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          {...(ways.standIn === "website" ? joinPress(meeting, "website", ways.website) : {})}
+        >
           <HiOutlineLink {...ic} />
           <span>{t("website")}</span>
         </a>
@@ -174,10 +208,12 @@ export function ClassicTags({ meeting, chosen }: { meeting: Meeting; chosen?: UR
 function Card({ meeting, chosen }: { meeting: Meeting; chosen: URLSearchParams }) {
   const { t } = useTranslation()
   const { times } = useMeetingTimes(meeting)
+  const joinedAt = useJoinedAt(meeting.slug)
   return (
-    <article className="cl-card">
+    <article className={joinedAt === undefined ? "cl-card" : "cl-card is-joined"}>
       <div className="cl-head">
         <NameLink meeting={meeting} />
+        <JoinedMark at={joinedAt} lower />
         <p className="cl-time">{classicTime(times) ?? t("ongoing")}</p>
       </div>
       <ClassicJoin meeting={meeting} />

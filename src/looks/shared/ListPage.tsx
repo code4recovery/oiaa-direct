@@ -20,6 +20,7 @@ import {
   FiltersSide,
 } from "./Filters"
 import { statesOf } from "./look-states"
+import { ReturnToMeeting } from "./ReturnToMeeting"
 import type {
   LookDefinition,
   MeetingsListResult,
@@ -88,10 +89,19 @@ function ListResult({ look, data, onRetry, onClear }: ListResultProps) {
 }
 
 /**
- * The list page in a look. The filters and the heading show at once; while the meetings load (on the first
- * visit and after every filter change) the look's placeholders stand in their place.
+ * The list page in a look: first "Return to a meeting" after a Join press, full width, then the filters and the
+ * list, where the cards of the meetings in that box are marked. The filters and the heading show at once; while the
+ * meetings load (on the first visit and after every filter change) the look's placeholders stand in their place.
  */
 export function ListPage({ look, list }: { look: LookDefinition; list: Promise<MeetingsListResult> }) {
+  return (
+    <ReturnToMeeting look={look}>
+      <FiltersAndList look={look} list={list} />
+    </ReturnToMeeting>
+  )
+}
+
+function FiltersAndList({ look, list }: { look: LookDefinition; list: Promise<MeetingsListResult> }) {
   const [filterParams, setFilterParams] = useFilterParams()
   const controls = useFilterControls(filterParams, setFilterParams)
   const phone = useMediaQuery(PHONE)

@@ -149,3 +149,6 @@
   #oiaa-look .m-join-panel-info { padding: 16px; }
   #oiaa-look .m-join-panel-join { padding: 16px; }
 }
+
+/* "Return to a meeting": the button across its card, as on the look's "How to join" panel */
+#oiaa-look.oiaa[data-look="join-panel"] .rtm-row .btn { width: 100%; min-height: 44px; }

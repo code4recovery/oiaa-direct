@@ -6,6 +6,7 @@ import {
   ClassicMeeting,
 } from "./Classic"
 import { ClassicFilters } from "./ClassicFilters"
+import { ClassicReturn } from "./ClassicReturn"
 import {
   ClassicBack,
   ClassicListFailed,
@@ -37,4 +38,5 @@ export const classic: LookDefinition = {
     PageFailed: ClassicPageFailed,
     NotConfigured: ClassicNotConfigured,
   },
+  ReturnBox: ClassicReturn,
 }
