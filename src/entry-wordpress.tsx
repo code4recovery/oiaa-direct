@@ -19,6 +19,7 @@ import { getApiUrl } from "@/getData"
 import MeetingsFiltered, { clientLoader as meetingsClientLoader } from "@/routes/meetings-filtered"
 import GroupInfo, { clientLoader as groupInfoClientLoader } from "@/routes/group-info"
 import { logError } from "@/utils/logger"
+import { fixOldAddress } from "@/utils/old-address"
 
 // WordPress provides configuration via global variable
 declare global {
@@ -104,6 +105,8 @@ function initWordPressMeetings() {
   // Get color mode from WordPress config
   const defaultColorMode = window.OIAA_CONFIG?.colorMode || "system"
 
+  // An old meeting page bookmark (?tags=Women) gets this page's filters before the router reads the address
+  fixOldAddress()
   // No API URL in the plugin settings: show a message and make no request.
   const router = getApiUrl() ? createRouter() : undefined
 
