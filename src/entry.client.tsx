@@ -6,6 +6,8 @@ import { HydratedRouter } from "react-router/dom"
 import React from "react"
 import ReactDOM from "react-dom/client"
 
+import { fixOldAddress } from "@/utils/old-address"
+
 if (import.meta.env.VITE_SENTRY_DSN) {
   Sentry.init({
     dsn: import.meta.env.VITE_SENTRY_DSN,
@@ -15,6 +17,9 @@ if (import.meta.env.VITE_SENTRY_DSN) {
     enableLogs: !import.meta.env.PROD,
   })
 }
+
+// An old meeting page bookmark (?tags=Women) gets this page's filters before the router reads the address
+fixOldAddress()
 
 ReactDOM.hydrateRoot(
   document,
